@@ -1,18 +1,16 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
-import { 
-  Award, 
-  BookOpen, 
-  CheckCircle, 
-  ArrowRight, 
-  GraduationCap, 
-  Clock, 
-  Users, 
-  Target, 
-  ShieldCheck, 
-  Sparkles 
+import {
+  Award,
+  CheckCircle,
+  ArrowRight,
+  GraduationCap,
+  Clock,
+  Target,
+  ShieldCheck,
+  BookOpen,
+  Layers
 } from "lucide-react";
-import { motion, AnimatePresence } from "motion/react";
 import SEO from "./SEO.jsx";
 
 export default function CompetitiveExams() {
@@ -32,7 +30,8 @@ export default function CompetitiveExams() {
       id: "civil-services",
       title: "UPSC & KPSC Civil Services Academy",
       subTitle: "IAS, IPS, IFS & KAS Administrative Services",
-      description: "Comprehensive foundation and advanced coaching for Civil Services examinations integrated into daily undergraduate college schedules.",
+      description:
+        "Comprehensive foundation and advanced coaching for Civil Services examinations integrated into daily undergraduate college schedules.",
       badge: "Flagship Program",
       icon: Target,
       features: [
@@ -42,14 +41,19 @@ export default function CompetitiveExams() {
         "Dedicated competitive exam library with 5,000+ reference volumes",
         "Mock interview boards panelled by senior administrative leaders"
       ],
-      targetExams: ["UPSC CSE (IAS/IPS/IFS)", "KPSC KAS (Gazetted Probationers)", "FDA / SDA / PSI Exams"],
+      targetExams: [
+        "UPSC CSE (IAS/IPS/IFS)",
+        "KPSC KAS (Gazetted Probationers)",
+        "FDA / SDA / PSI Exams"
+      ],
       duration: "3-Year Integrated / 1-Year Foundation"
     },
     {
       id: "banking-ssc",
       title: "Banking & Staff Selection Commission (SSC)",
       subTitle: "SBI PO/Clerk, IBPS, SSC CGL & CHSL",
-      description: "High-speed quantitative aptitude, reasoning shortcuts, English proficiency, and computer-based mock testing to crack banking and central government posts.",
+      description:
+        "High-speed quantitative aptitude, reasoning shortcuts, English proficiency, and computer-based mock testing to crack banking and central government posts.",
       badge: "High Placement Rate",
       icon: Award,
       features: [
@@ -59,14 +63,20 @@ export default function CompetitiveExams() {
         "Regular sectional mock tests with detailed analytics",
         "Specialized interview preparation for Probationary Officer cadres"
       ],
-      targetExams: ["SBI PO & Clerk", "IBPS PO & RRB", "SSC CGL / CHSL", "RBI Assistant & Grade B"],
+      targetExams: [
+        "SBI PO & Clerk",
+        "IBPS PO & RRB",
+        "SSC CGL / CHSL",
+        "RBI Assistant & Grade B"
+      ],
       duration: "Integrated with B.Com / B.Sc / BBA"
     },
     {
       id: "railways",
       title: "Railway Recruitment Board (RRB) Training",
       subTitle: "RRB NTPC, Group D & Assistant Station Master",
-      description: "Structured syllabus training covering general science, mathematics, reasoning, and general awareness for Indian Railway technical and non-technical exams.",
+      description:
+        "Structured syllabus training covering general science, mathematics, reasoning, and general awareness for Indian Railway technical and non-technical exams.",
       badge: "Popular Stream",
       icon: ShieldCheck,
       features: [
@@ -75,14 +85,19 @@ export default function CompetitiveExams() {
         "Previous 10-year RRB question paper analysis",
         "Time-management strategies for Online CBT I & II"
       ],
-      targetExams: ["RRB NTPC (Graduate Posts)", "RRB Junior Engineer", "RRB Assistant Loco Pilot"],
+      targetExams: [
+        "RRB NTPC (Graduate Posts)",
+        "RRB Junior Engineer",
+        "RRB Assistant Loco Pilot"
+      ],
       duration: "Integrated Coaching"
     },
     {
       id: "ca-foundation",
       title: "Chartered Accountancy (CA Foundation)",
       subTitle: "ICAI Professional Course Tutoring",
-      description: "Dedicated morning and evening tutoring for commerce scholars aiming to clear CA Foundation in their first attempt along with B.Com degree studies.",
+      description:
+        "Dedicated morning and evening tutoring for commerce scholars aiming to clear CA Foundation in their first attempt along with B.Com degree studies.",
       badge: "Professional Track",
       icon: GraduationCap,
       features: [
@@ -91,16 +106,21 @@ export default function CompetitiveExams() {
         "Quantitative Aptitude, Logical Reasoning & Statistics drills",
         "Articleship placement support with accredited audit firms"
       ],
-      targetExams: ["ICAI CA Foundation", "CA Intermediate Foundation Prep", "CMA Foundation"],
+      targetExams: [
+        "ICAI CA Foundation",
+        "CA Intermediate Foundation Prep",
+        "CMA Foundation"
+      ],
       duration: "1-Year Batch (Parallel with B.Com Year 1)"
     },
     {
       id: "integrated-batches",
       title: "Abyasa & Gurukul Sankalpa Special Batches",
       subTitle: "Exclusive NCERT & Integrated Degree Coaching",
-      description: "Our landmark multi-year programs designed to build unbeatable competitive fundamentals from day one of collegiate education.",
+      description:
+        "Our landmark multi-year programs designed to build unbeatable competitive fundamentals from day one of collegiate education.",
       badge: "Recommended",
-      icon: Sparkles,
+      icon: Layers,
       features: [
         "Abyasa 1-Year NCERT Class 6th-12th baseline coaching",
         "Gurukul Sankalpa 3-Year complete Civil Services roadmap",
@@ -112,13 +132,14 @@ export default function CompetitiveExams() {
     }
   ];
 
-  const filteredStreams = activeCategory === "all"
-    ? examStreams
-    : examStreams.filter(s => s.id === activeCategory);
+  const filteredStreams =
+    activeCategory === "all"
+      ? examStreams
+      : examStreams.filter((s) => s.id === activeCategory);
 
   return (
-    <div className="py-12 sm:py-20 bg-slate-50 min-h-screen">
-      <SEO 
+    <div className="bg-slate-50 min-h-screen">
+      <SEO
         title="Competitive Examination Coaching (UPSC, KPSC, Banking, SSC, Railways, CA) | Sri Vidya Chetana"
         description="Integrated coaching academy at Sri Vidya Chetana Degree College for UPSC IAS/IPS, KPSC KAS, Banking PO/Clerk, SSC CGL/CHSL, RRB Railways, and CA Foundation alongside degree studies."
         canonical="https://srividyachetana.in/competitive-exams"
@@ -127,32 +148,46 @@ export default function CompetitiveExams() {
           { name: "Competitive Exams", url: "https://srividyachetana.in/competitive-exams" }
         ]}
       />
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-        
-        {/* Header Title Section */}
-        <div className="text-center max-w-3xl mx-auto">
-          <span className="text-[#1E3A8A] text-xs font-extrabold tracking-[0.2em] uppercase bg-amber-50 border border-amber-300/80 px-4 py-1.5 rounded-full shadow-xs">
-            CAREER INTEGRATION ACADEMY
-          </span>
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#1E3A8A] mt-5 tracking-tight font-display">
-            Competitive Examination Coaching
-          </h1>
-          <p className="text-slate-600 text-sm sm:text-base mt-4 leading-relaxed">
-            At Sri Vidya Chetana Degree College, university undergraduate education is integrated with result-oriented competitive examination coaching, empowering students to graduate with both a degree and career readiness.
-          </p>
-          <div className="w-16 h-1 bg-gradient-to-r from-[#1E3A8A] via-amber-400 to-amber-500 mx-auto mt-6 rounded-full" />
-        </div>
 
-        {/* Category Filters */}
-        <div className="flex justify-start md:justify-center overflow-x-auto py-2 scrollbar-none -mx-4 px-4 sm:mx-0 sm:px-0">
-          <div className="bg-white p-1.5 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-1.5 max-w-full shrink-0">
+      {/* ===================================================================== */}
+      {/* 1. HERO HEADER                                                        */}
+      {/* ===================================================================== */}
+      <section className="bg-[#0B192C] text-white border-b border-amber-400/20 py-14 sm:py-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-3xl mx-auto text-center space-y-4">
+            <span className="inline-block text-[#FBBF24] text-[11px] font-extrabold tracking-[0.2em] uppercase bg-amber-400/10 border border-amber-400/30 px-4 py-1.5 rounded-full">
+              CAREER INTEGRATION ACADEMY
+            </span>
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight font-display">
+              Competitive Examination Coaching
+            </h1>
+            <p className="text-slate-200 text-sm sm:text-base leading-relaxed text-center max-w-2xl mx-auto">
+              At Sri Vidya Chetana Degree College, university undergraduate education is integrated with result-oriented competitive examination coaching, empowering students to graduate with both a degree and career readiness.
+            </p>
+            <div className="w-16 h-1 bg-[#FBBF24] mx-auto rounded-full" />
+          </div>
+        </div>
+      </section>
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-12">
+        {/* ===================================================================== */}
+        {/* 2. CATEGORY FILTERS                                                   */}
+        {/* ===================================================================== */}
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-200 pb-6">
+          <p className="text-xs sm:text-sm font-semibold text-slate-600">
+            Showing <span className="font-extrabold text-[#1E3A8A]">{filteredStreams.length}</span>{" "}
+            {filteredStreams.length === 1 ? "coaching stream" : "coaching streams"}
+          </p>
+
+          <div className="flex overflow-x-auto scrollbar-none items-center gap-1.5 bg-white p-1.5 rounded-xl border border-slate-200 shadow-xs max-w-full shrink-0">
             {categories.map((cat) => (
               <button
+                type="button"
                 key={cat.id}
                 onClick={() => setActiveCategory(cat.id)}
-                className={`px-4 py-2.5 rounded-xl text-xs font-extrabold transition-all duration-300 whitespace-nowrap cursor-pointer ${
+                className={`px-3.5 py-2 rounded-lg text-xs font-bold transition-colors whitespace-nowrap shrink-0 cursor-pointer min-h-[38px] ${
                   activeCategory === cat.id
-                    ? "bg-[#1E3A8A] text-amber-300 shadow-md border border-amber-400/30"
+                    ? "bg-[#1E3A8A] text-[#FBBF24] shadow-xs"
                     : "text-slate-600 hover:text-[#1E3A8A] hover:bg-slate-50"
                 }`}
               >
@@ -162,104 +197,182 @@ export default function CompetitiveExams() {
           </div>
         </div>
 
-        {/* Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          <AnimatePresence mode="popLayout">
-            {filteredStreams.map((stream) => {
-              const IconComp = stream.icon;
-              return (
-                <motion.div
-                  key={stream.id}
-                  layout
-                  initial={{ opacity: 0, scale: 0.95 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.95 }}
-                  transition={{ duration: 0.3 }}
-                  className="bg-white rounded-3xl border border-slate-200/90 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between overflow-hidden group"
-                >
-                  <div className="p-6 sm:p-8 space-y-6">
-                    <div className="flex items-start justify-between gap-4">
-                      <div className="w-12 h-12 rounded-2xl bg-amber-400/10 text-[#1E3A8A] border border-amber-400/30 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
-                        <IconComp size={24} className="text-[#1E3A8A]" />
-                      </div>
-                      <span className="text-[10px] uppercase font-bold tracking-wider px-3 py-1 bg-amber-100 text-[#1E3A8A] border border-amber-300 rounded-full">
-                        {stream.badge}
-                      </span>
+        {/* ===================================================================== */}
+        {/* 3. COACHING STREAMS GRID                                              */}
+        {/* ===================================================================== */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+          {filteredStreams.map((stream) => {
+            const IconComp = stream.icon;
+            return (
+              <article
+                key={stream.id}
+                className="academic-card flex flex-col justify-between overflow-hidden group"
+              >
+                <div className="p-6 sm:p-7 space-y-5">
+                  <div className="flex items-start justify-between gap-4">
+                    <div className="w-11 h-11 rounded-xl bg-amber-50 text-[#1E3A8A] border border-amber-200/80 flex items-center justify-center shrink-0">
+                      <IconComp size={22} />
                     </div>
+                    <span className="text-[10px] uppercase font-bold tracking-wider px-3 py-1 bg-amber-50 text-[#1E3A8A] border border-amber-200 rounded-full">
+                      {stream.badge}
+                    </span>
+                  </div>
 
-                    <div>
-                      <h3 className="text-xl font-bold text-[#1E3A8A] group-hover:text-blue-700 transition-colors">
-                        {stream.title}
-                      </h3>
-                      <p className="text-xs font-semibold text-amber-600 mt-1">
-                        {stream.subTitle}
-                      </p>
-                      <p className="text-xs text-slate-600 mt-3 leading-relaxed">
-                        {stream.description}
-                      </p>
-                    </div>
+                  <div className="space-y-1.5">
+                    <h2 className="text-lg sm:text-xl font-extrabold text-[#1E3A8A] font-display leading-snug">
+                      {stream.title}
+                    </h2>
+                    <p className="text-xs font-bold text-amber-700 text-left">
+                      {stream.subTitle}
+                    </p>
+                    <p className="text-xs sm:text-sm text-slate-600 pt-1 leading-relaxed text-left">
+                      {stream.description}
+                    </p>
+                  </div>
 
-                    {/* Features List */}
-                    <div className="space-y-2.5 border-t border-slate-100 pt-4">
-                      <p className="text-xs font-bold text-slate-800 uppercase tracking-wider">Key Highlights:</p>
+                  {/* Key Highlights */}
+                  <div className="space-y-2.5 border-t border-slate-100 pt-4">
+                    <p className="text-[11px] font-extrabold text-slate-800 uppercase tracking-wider text-left">
+                      Key Highlights
+                    </p>
+                    <ul className="space-y-2">
                       {stream.features.map((feat, idx) => (
-                        <div key={idx} className="flex items-start gap-2 text-xs text-slate-600">
-                          <CheckCircle size={15} className="text-emerald-500 shrink-0 mt-0.5" />
-                          <span>{feat}</span>
-                        </div>
+                        <li
+                          key={idx}
+                          className="flex items-start gap-2 text-xs text-slate-600 leading-snug"
+                        >
+                          <CheckCircle size={15} className="text-emerald-600 shrink-0 mt-0.5" />
+                          <span className="text-left">{feat}</span>
+                        </li>
                       ))}
-                    </div>
-
-                    {/* Target Exams */}
-                    <div className="bg-slate-50 p-3.5 rounded-xl border border-slate-100 space-y-1.5">
-                      <div className="flex items-center gap-1.5 text-xs font-bold text-[#1E3A8A]">
-                        <Clock size={14} className="text-amber-500" />
-                        <span>Duration: {stream.duration}</span>
-                      </div>
-                      <p className="text-[11px] text-slate-500">
-                        <span className="font-semibold text-slate-700">Target Exams: </span>
-                        {stream.targetExams.join(", ")}
-                      </p>
-                    </div>
+                    </ul>
                   </div>
 
-                  <div className="p-6 pt-0">
-                    <Link
-                      to="/admissions"
-                      className="w-full bg-[#1E3A8A] hover:bg-blue-900 text-amber-300 font-bold py-3 rounded-2xl flex items-center justify-center gap-2 transition-all shadow-md hover:shadow-lg text-xs"
-                    >
-                      <span>Enroll for Coaching</span>
-                      <ArrowRight size={16} />
-                    </Link>
+                  {/* Duration & Target Exams */}
+                  <div className="bg-slate-50 p-3.5 rounded-xl border border-slate-200/70 space-y-1.5">
+                    <div className="flex items-center gap-1.5 text-xs font-bold text-[#1E3A8A]">
+                      <Clock size={14} className="text-[#F59E0B] shrink-0" />
+                      <span>Duration: {stream.duration}</span>
+                    </div>
+                    <p className="text-[11px] text-slate-600 text-left leading-snug">
+                      <span className="font-bold text-slate-800">Target Exams: </span>
+                      {stream.targetExams.join(", ")}
+                    </p>
                   </div>
-                </motion.div>
-              );
-            })}
-          </AnimatePresence>
+                </div>
+
+                <div className="p-6 pt-0">
+                  <Link
+                    to="/admissions"
+                    className="w-full bg-[#1E3A8A] hover:bg-[#0B192C] text-[#FBBF24] font-bold py-3 rounded-xl flex items-center justify-center gap-2 transition-colors text-xs min-h-[44px]"
+                  >
+                    <span>Enroll for Coaching</span>
+                    <ArrowRight size={15} />
+                  </Link>
+                </div>
+              </article>
+            );
+          })}
         </div>
 
-        {/* Why Competitive Coaching Banner */}
-        <div className="bg-gradient-to-r from-[#1E3A8A] to-blue-900 text-white rounded-3xl p-8 sm:p-12 shadow-xl border border-amber-400/30 flex flex-col md:flex-row items-center justify-between gap-8">
-          <div className="space-y-4 max-w-2xl">
-            <span className="bg-amber-400/20 text-amber-300 border border-amber-400/30 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider">
+        {/* ===================================================================== */}
+        {/* 4. ABYASA & GURUKUL SANKALPA SPOTLIGHT                                */}
+        {/* ===================================================================== */}
+        <section aria-labelledby="special-batches-heading" className="space-y-6">
+          <div className="space-y-2">
+            <span className="inline-block text-[#1E3A8A] text-[11px] font-extrabold tracking-[0.18em] uppercase bg-amber-50 border border-amber-300/80 px-3.5 py-1 rounded-full">
+              DEDICATED FOUNDATION BATCHES
+            </span>
+            <h2
+              id="special-batches-heading"
+              className="text-2xl sm:text-3xl font-extrabold text-[#1E3A8A] font-display"
+            >
+              Abyasa &amp; Gurukul Sankalpa Programmes
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="academic-card p-6 sm:p-8 flex flex-col justify-between space-y-5">
+              <div className="space-y-3">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-amber-700 bg-amber-50 border border-amber-200 px-3 py-1 rounded-full">
+                    <BookOpen size={13} />
+                    <span>1-Year Foundation</span>
+                  </span>
+                </div>
+                <h3 className="text-xl font-extrabold text-[#1E3A8A] font-display">
+                  Abyasa 1-Year NCERT Batch
+                </h3>
+                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed text-left">
+                  Abyasa 1-Year NCERT Class 6th–12th baseline coaching designed to build strong conceptual fundamentals for UPSC, KPSC, Banking, and SSC competitive examinations.
+                </p>
+              </div>
+              <Link
+                to="/courses/abyasa-ncert"
+                className="inline-flex items-center gap-2 text-xs font-bold text-[#1E3A8A] hover:text-amber-600 transition-colors"
+              >
+                <span>View Abyasa Batch Details</span>
+                <ArrowRight size={14} />
+              </Link>
+            </div>
+
+            <div className="academic-card p-6 sm:p-8 flex flex-col justify-between space-y-5">
+              <div className="space-y-3">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#1E3A8A] bg-blue-50 border border-blue-200 px-3 py-1 rounded-full">
+                    <Layers size={13} />
+                    <span>3-Year Integrated</span>
+                  </span>
+                </div>
+                <h3 className="text-xl font-extrabold text-[#1E3A8A] font-display">
+                  Gurukul Sankalpa 3-Year Batch
+                </h3>
+                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed text-left">
+                  Gurukul Sankalpa 3-Year complete Civil Services roadmap integrating undergraduate degree education with structured competitive preparation and career skills under the Trishul Learning Model.
+                </p>
+              </div>
+              <Link
+                to="/courses/gurukul-sankalpa"
+                className="inline-flex items-center gap-2 text-xs font-bold text-[#1E3A8A] hover:text-amber-600 transition-colors"
+              >
+                <span>View Gurukul Sankalpa Details</span>
+                <ArrowRight size={14} />
+              </Link>
+            </div>
+          </div>
+        </section>
+
+        {/* ===================================================================== */}
+        {/* 5. TRISHUL LEARNING MODEL CTA BANNER                                  */}
+        {/* ===================================================================== */}
+        <div className="bg-[#0B192C] text-white rounded-2xl p-7 sm:p-10 lg:p-12 border border-amber-400/25 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div className="space-y-3 max-w-2xl">
+            <span className="inline-block bg-amber-400/15 text-[#FBBF24] border border-amber-400/30 px-3.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider">
               TRISHUL Learning Model
             </span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-white">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-white font-display">
               University Degree + Competitive Exam Prep + Employability Skills
             </h2>
-            <p className="text-slate-200 text-xs sm:text-sm leading-relaxed">
+            <p className="text-slate-300 text-xs sm:text-sm leading-relaxed text-left">
               Don't wait until graduation to start your competitive exam preparation. Save 2-3 crucial post-college years by training concurrently during your degree years.
             </p>
           </div>
-          <Link
-            to="/admissions"
-            className="bg-amber-400 hover:bg-amber-500 text-[#1E3A8A] font-extrabold px-8 py-4 rounded-2xl shadow-lg transition-transform hover:scale-105 shrink-0 text-sm flex items-center gap-2"
-          >
-            <span>Apply Now for Integrated Batch</span>
-            <ArrowRight size={18} />
-          </Link>
+          <div className="flex flex-col sm:flex-row gap-3 w-full md:w-auto shrink-0">
+            <Link
+              to="/courses"
+              className="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white border border-white/20 font-bold px-5 py-3.5 rounded-xl transition-colors text-xs sm:text-sm min-h-[44px]"
+            >
+              <span>Explore Courses</span>
+            </Link>
+            <Link
+              to="/admissions"
+              className="inline-flex items-center justify-center gap-2 bg-[#F59E0B] hover:bg-[#FBBF24] text-[#0B192C] font-extrabold px-6 py-3.5 rounded-xl transition-colors text-xs sm:text-sm min-h-[44px]"
+            >
+              <span>Apply Now for Integrated Batch</span>
+              <ArrowRight size={16} />
+            </Link>
+          </div>
         </div>
-
       </div>
     </div>
   );
