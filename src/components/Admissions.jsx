@@ -181,15 +181,15 @@ export default function Admissions({
     <>
       {!submitting && !submitted && (
         <div className="academic-card overflow-hidden">
-          <div className="bg-[#0B192C] p-5 sm:p-6 text-white border-b border-amber-400/20 flex items-center gap-3.5">
-            <div className="p-2.5 bg-amber-400/15 border border-amber-400/30 rounded-xl shrink-0">
-              <FileText size={20} className="text-[#FBBF24]" />
+          <div className="bg-[#14213D] p-5 sm:p-6 text-white border-b border-white/10 flex items-center gap-3.5">
+            <div className="p-2.5 bg-white/10 border border-white/15 rounded-[10px] shrink-0">
+              <FileText size={20} className="text-[#13B8A6]" />
             </div>
             <div>
-              <h3 className="text-base sm:text-lg font-extrabold font-display leading-tight">
+              <h3 className="text-base sm:text-lg font-bold font-display leading-tight">
                 Provisional Registration
               </h3>
-              <p className="text-[11px] text-slate-300 mt-0.5 font-medium">
+              <p className="text-xs text-slate-300 mt-0.5 font-normal">
                 Fill in your details to connect with our admissions team
               </p>
             </div>
@@ -199,7 +199,7 @@ export default function Admissions({
             {validationError && (
               <div
                 role="alert"
-                className="p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-800 text-xs font-semibold flex items-start gap-2.5"
+                className="p-3.5 rounded-[10px] bg-red-50 border border-red-200 text-red-800 text-xs font-medium flex items-start gap-2.5"
               >
                 <AlertCircle size={16} className="text-red-600 shrink-0 mt-0.5" />
                 <span>{validationError}</span>
@@ -209,9 +209,9 @@ export default function Admissions({
             {submitError && (
               <div
                 role="alert"
-                className="p-4 rounded-xl bg-amber-50 border border-amber-300 text-slate-800 text-xs font-semibold flex items-start gap-2.5"
+                className="p-4 rounded-[10px] bg-[#F7F9FC] border border-[#3157D5]/40 text-[#14213D] text-xs font-medium flex items-start gap-2.5"
               >
-                <AlertCircle size={16} className="text-amber-700 shrink-0 mt-0.5" />
+                <AlertCircle size={16} className="text-[#3157D5] shrink-0 mt-0.5" />
                 <span className="leading-relaxed text-left">{submitError}</span>
               </div>
             )}
@@ -222,12 +222,12 @@ export default function Admissions({
               <div>
                 <label
                   htmlFor={`${fieldIdPrefix}-fullName`}
-                  className="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1.5"
+                  className="block text-xs font-semibold text-[#202B3C] mb-1.5"
                 >
                   Full Name *
                 </label>
                 <div className="relative">
-                  <span className="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 pointer-events-none">
+                  <span className="absolute inset-y-0 left-0 pl-3.5 flex items-center text-[#68758A] pointer-events-none">
                     <User size={15} />
                   </span>
                   <input
@@ -237,7 +237,7 @@ export default function Admissions({
                     value={formData.fullName}
                     onChange={handleInputChange}
                     placeholder="e.g. Ramesh Kumar"
-                    className="w-full bg-slate-50 border border-slate-200 hover:border-slate-300 focus:border-[#1E3A8A] rounded-xl pl-10 pr-4 py-3 text-xs sm:text-sm text-slate-800 transition-colors focus:outline-none focus:bg-white"
+                    className="form-input pl-10"
                     required
                   />
                 </div>
@@ -247,12 +247,12 @@ export default function Admissions({
               <div>
                 <label
                   htmlFor={`${fieldIdPrefix}-email`}
-                  className="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1.5"
+                  className="block text-xs font-semibold text-[#202B3C] mb-1.5"
                 >
                   Email Address *
                 </label>
                 <div className="relative">
-                  <span className="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 pointer-events-none">
+                  <span className="absolute inset-y-0 left-0 pl-3.5 flex items-center text-[#68758A] pointer-events-none">
                     <Mail size={15} />
                   </span>
                   <input
@@ -262,7 +262,7 @@ export default function Admissions({
                     value={formData.email}
                     onChange={handleInputChange}
                     placeholder="ramesh@gmail.com"
-                    className="w-full bg-slate-50 border border-slate-200 hover:border-slate-300 focus:border-[#1E3A8A] rounded-xl pl-10 pr-4 py-3 text-xs sm:text-sm text-slate-800 transition-colors focus:outline-none focus:bg-white"
+                    className="form-input pl-10"
                     required
                   />
                 </div>
@@ -274,12 +274,12 @@ export default function Admissions({
               <div>
                 <label
                   htmlFor={`${fieldIdPrefix}-phone`}
-                  className="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1.5"
+                  className="block text-xs font-semibold text-[#202B3C] mb-1.5"
                 >
                   Phone Number *
                 </label>
                 <div className="relative">
-                  <span className="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 pointer-events-none">
+                  <span className="absolute inset-y-0 left-0 pl-3.5 flex items-center text-[#68758A] pointer-events-none">
                     <Phone size={15} />
                   </span>
                   <input
@@ -289,7 +289,7 @@ export default function Admissions({
                     value={formData.phone}
                     onChange={handleInputChange}
                     placeholder="e.g. 9845012345"
-                    className="w-full bg-slate-50 border border-slate-200 hover:border-slate-300 focus:border-[#1E3A8A] rounded-xl pl-10 pr-4 py-3 text-xs sm:text-sm text-slate-800 transition-colors focus:outline-none focus:bg-white"
+                    className="form-input pl-10"
                     required
                   />
                 </div>
@@ -299,12 +299,12 @@ export default function Admissions({
               <div>
                 <label
                   htmlFor={`${fieldIdPrefix}-district`}
-                  className="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1.5"
+                  className="block text-xs font-semibold text-[#202B3C] mb-1.5"
                 >
                   District (Karnataka) *
                 </label>
                 <div className="relative">
-                  <span className="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 pointer-events-none">
+                  <span className="absolute inset-y-0 left-0 pl-3.5 flex items-center text-[#68758A] pointer-events-none">
                     <MapPin size={15} />
                   </span>
                   <select
@@ -312,7 +312,7 @@ export default function Admissions({
                     name="district"
                     value={formData.district}
                     onChange={handleInputChange}
-                    className="w-full bg-slate-50 border border-slate-200 hover:border-slate-300 focus:border-[#1E3A8A] rounded-xl pl-10 pr-9 py-3 text-xs sm:text-sm text-slate-800 transition-colors focus:outline-none focus:bg-white appearance-none cursor-pointer"
+                    className="form-input pl-10 pr-9 appearance-none cursor-pointer"
                     required
                   >
                     {KARNATAKA_DISTRICTS.map((district) => (
@@ -321,7 +321,7 @@ export default function Admissions({
                       </option>
                     ))}
                   </select>
-                  <span className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 pointer-events-none">
+                  <span className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-[#68758A] pointer-events-none">
                     <ChevronRight size={14} className="transform rotate-90" />
                   </span>
                 </div>
@@ -333,12 +333,12 @@ export default function Admissions({
               <div>
                 <label
                   htmlFor={`${fieldIdPrefix}-course`}
-                  className="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1.5"
+                  className="block text-xs font-semibold text-[#202B3C] mb-1.5"
                 >
                   Programme Choice *
                 </label>
                 <div className="relative">
-                  <span className="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 pointer-events-none">
+                  <span className="absolute inset-y-0 left-0 pl-3.5 flex items-center text-[#68758A] pointer-events-none">
                     <BookOpen size={15} />
                   </span>
                   <select
@@ -346,7 +346,7 @@ export default function Admissions({
                     name="course"
                     value={formData.course}
                     onChange={handleInputChange}
-                    className="w-full bg-slate-50 border border-slate-200 hover:border-slate-300 focus:border-[#1E3A8A] rounded-xl pl-10 pr-9 py-3 text-xs sm:text-sm text-slate-800 transition-colors focus:outline-none focus:bg-white appearance-none cursor-pointer"
+                    className="form-input pl-10 pr-9 appearance-none cursor-pointer"
                     required
                   >
                     {courses && courses.length > 0 ? (
@@ -369,7 +369,7 @@ export default function Admissions({
                       </>
                     )}
                   </select>
-                  <span className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 pointer-events-none">
+                  <span className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-[#68758A] pointer-events-none">
                     <ChevronRight size={14} className="transform rotate-90" />
                   </span>
                 </div>
@@ -379,12 +379,12 @@ export default function Admissions({
               <div>
                 <label
                   htmlFor={`${fieldIdPrefix}-pucMarks`}
-                  className="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1.5"
+                  className="block text-xs font-semibold text-[#202B3C] mb-1.5"
                 >
                   12th / PUC Percentage (%)
                 </label>
                 <div className="relative">
-                  <span className="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 pointer-events-none">
+                  <span className="absolute inset-y-0 left-0 pl-3.5 flex items-center text-[#68758A] pointer-events-none">
                     <ClipboardList size={15} />
                   </span>
                   <input
@@ -397,7 +397,7 @@ export default function Admissions({
                     step="0.01"
                     min="35"
                     max="100"
-                    className="w-full bg-slate-50 border border-slate-200 hover:border-slate-300 focus:border-[#1E3A8A] rounded-xl pl-10 pr-4 py-3 text-xs sm:text-sm text-slate-800 transition-colors focus:outline-none focus:bg-white"
+                    className="form-input pl-10"
                   />
                 </div>
               </div>
@@ -407,7 +407,7 @@ export default function Admissions({
             <div>
               <label
                 htmlFor={`${fieldIdPrefix}-message`}
-                className="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1.5"
+                className="block text-xs font-semibold text-[#202B3C] mb-1.5"
               >
                 Additional Queries / Message
               </label>
@@ -418,24 +418,21 @@ export default function Admissions({
                 onChange={handleInputChange}
                 placeholder="Enter details on credit transfers, fees, hostel rooms, etc. (Optional)"
                 rows={3}
-                className="w-full bg-slate-50 border border-slate-200 hover:border-slate-300 focus:border-[#1E3A8A] rounded-xl px-4 py-3 text-xs sm:text-sm text-slate-800 transition-colors focus:outline-none focus:bg-white resize-none"
+                className="form-input resize-none"
               />
             </div>
 
             {/* Privacy notice */}
-            <div className="bg-slate-50 border border-slate-200/80 rounded-xl p-3.5 flex gap-2.5 items-start">
-              <AlertCircle size={15} className="text-[#1E3A8A] shrink-0 mt-0.5" />
-              <span className="text-[11px] text-slate-600 leading-relaxed font-medium text-left">
+            <div className="bg-[#F7F9FC] border border-[#E5EAF1] rounded-[10px] p-3.5 flex gap-2.5 items-start">
+              <AlertCircle size={15} className="text-[#3157D5] shrink-0 mt-0.5" />
+              <span className="text-xs text-[#475569] leading-relaxed text-left">
                 Your details will be securely shared with the official Sri Vidya Chetana Degree College Admissions Office.
               </span>
             </div>
 
             {/* Submit Action */}
             <div className="flex justify-end pt-1">
-              <button
-                type="submit"
-                className="w-full sm:w-auto bg-[#1E3A8A] hover:bg-[#0B192C] text-[#FBBF24] font-bold text-xs sm:text-sm px-8 py-3.5 rounded-xl transition-colors inline-flex items-center justify-center gap-2 cursor-pointer uppercase tracking-wider min-h-[46px]"
-              >
+              <button type="submit" className="btn-primary w-full sm:w-auto">
                 <span>Submit Admission Request</span>
                 <ArrowRight size={16} />
               </button>
@@ -447,11 +444,11 @@ export default function Admissions({
       {/* Submitting Loading State */}
       {submitting && (
         <div className="academic-card p-10 flex flex-col justify-center items-center gap-4 text-center min-h-[360px]">
-          <div className="w-10 h-10 border-4 border-[#1E3A8A] border-t-[#F59E0B] rounded-full animate-spin" />
-          <h3 className="text-lg font-extrabold text-[#1E3A8A] font-display">
+          <div className="w-10 h-10 border-4 border-[#E5EAF1] border-t-[#3157D5] rounded-full animate-spin" />
+          <h3 className="text-lg font-bold text-[#14213D] font-display">
             Submitting Your Enquiry...
           </h3>
-          <p className="text-slate-500 text-xs sm:text-sm max-w-xs leading-relaxed text-center">
+          <p className="text-[#475569] text-xs sm:text-sm max-w-xs leading-relaxed text-center">
             Connecting with Sri Vidya Chetana admissions portal...
           </p>
         </div>
@@ -460,47 +457,43 @@ export default function Admissions({
       {/* Success Confirmation State */}
       {submitted && (
         <div className="academic-card overflow-hidden text-center p-6 sm:p-8 space-y-6">
-          <div className="w-14 h-14 bg-emerald-50 text-emerald-600 border border-emerald-200 rounded-full flex items-center justify-center mx-auto">
-            <CheckCircle2 size={30} />
+          <div className="w-14 h-14 bg-[#13B8A6]/10 text-[#13B8A6] border border-[#13B8A6]/30 rounded-full flex items-center justify-center mx-auto">
+            <CheckCircle2 size={28} />
           </div>
 
           <div className="space-y-2">
-            <h3 className="text-xl font-extrabold font-display text-emerald-700">
+            <h3 className="text-xl font-bold font-display text-[#14213D]">
               Enquiry Submitted Successfully!
             </h3>
-            <p className="text-slate-600 text-xs sm:text-sm max-w-md mx-auto leading-relaxed text-center">
+            <p className="text-[#475569] text-xs sm:text-sm max-w-md mx-auto leading-relaxed text-center">
               Thank you, <strong>{formData.fullName}</strong>. Your enquiry for{" "}
               <strong>{formData.course}</strong> has been received by our Admissions Academic Office.
             </p>
           </div>
 
-          <div className="bg-slate-50 p-5 rounded-xl border border-slate-200 text-left space-y-2.5 text-xs max-w-md mx-auto text-slate-800">
-            <div className="border-b border-slate-200 pb-2 flex justify-between items-center">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+          <div className="bg-[#F7F9FC] p-5 rounded-[12px] border border-[#E5EAF1] text-left space-y-2.5 text-xs max-w-md mx-auto text-[#202B3C]">
+            <div className="border-b border-[#E5EAF1] pb-2 flex justify-between items-center">
+              <span className="text-[11px] font-mono uppercase tracking-wider text-[#68758A]">
                 Submission Details
               </span>
-              <span className="text-emerald-700 font-bold text-[10px] uppercase">
+              <span className="text-[#13B8A6] font-mono font-semibold text-[11px] uppercase">
                 Recorded
               </span>
             </div>
-            <div className="space-y-1.5 text-slate-700">
-              <p><span className="text-slate-400 font-semibold">Student Name:</span> {formData.fullName}</p>
-              <p><span className="text-slate-400 font-semibold">Phone:</span> {formData.phone}</p>
-              <p><span className="text-slate-400 font-semibold">Email:</span> {formData.email}</p>
-              <p><span className="text-slate-400 font-semibold">Programme:</span> {formData.course}</p>
-              <p><span className="text-slate-400 font-semibold">District:</span> {formData.district}</p>
+            <div className="space-y-1.5 text-[#475569]">
+              <p><span className="text-[#68758A] font-medium">Student Name:</span> {formData.fullName}</p>
+              <p><span className="text-[#68758A] font-medium">Phone:</span> {formData.phone}</p>
+              <p><span className="text-[#68758A] font-medium">Email:</span> {formData.email}</p>
+              <p><span className="text-[#68758A] font-medium">Programme:</span> {formData.course}</p>
+              <p><span className="text-[#68758A] font-medium">District:</span> {formData.district}</p>
               {formData.pucMarks && (
-                <p><span className="text-slate-400 font-semibold">12th / PUC Percentage:</span> {formData.pucMarks}%</p>
+                <p><span className="text-[#68758A] font-medium">12th / PUC Percentage:</span> {formData.pucMarks}%</p>
               )}
             </div>
           </div>
 
           <div>
-            <button
-              type="button"
-              onClick={handleReset}
-              className="px-6 py-3 bg-[#1E3A8A] hover:bg-[#0B192C] text-[#FBBF24] font-bold text-xs rounded-xl inline-flex items-center justify-center gap-2 cursor-pointer transition-colors min-h-[44px]"
-            >
+            <button type="button" onClick={handleReset} className="btn-primary text-xs">
               <RefreshCw size={14} />
               <span>Submit Another Enquiry</span>
             </button>
@@ -515,7 +508,7 @@ export default function Admissions({
   }
 
   return (
-    <section id="admissions" className="bg-slate-50 text-slate-800 scroll-mt-10">
+    <section id="admissions" className="bg-[#F7F9FC] text-[#202B3C] scroll-mt-10 min-h-screen">
       <SEO
         title="Admissions 2026-27 | Apply Online | Sri Vidya Chetana Degree College"
         description="Admissions open for Academic Year 2026–27 at Sri Vidya Chetana Degree College for B.A., B.Com., B.Sc., BBA, and BCA with integrated competitive exam coaching."
@@ -527,64 +520,61 @@ export default function Admissions({
       />
 
       {/* Hero Header */}
-      <div className="bg-[#0B192C] text-white border-b border-amber-400/20 py-14 sm:py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="bg-[#14213D] text-white border-b border-white/10 py-14 sm:py-20">
+        <div className="container-site">
           <div className="max-w-3xl mx-auto text-center space-y-4">
-            <span className="inline-block text-[#FBBF24] text-[11px] font-extrabold tracking-[0.2em] uppercase bg-amber-400/10 border border-amber-400/30 px-4 py-1.5 rounded-full">
-              ENROLLMENT PORTAL
+            <span className="inline-block text-[#13B8A6] text-xs font-mono font-medium uppercase tracking-wider bg-white/5 border border-white/15 px-3.5 py-1 rounded-full">
+              Enrollment Portal
             </span>
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight font-display">
-              Provisional Admission Registration
-            </h1>
-            <p className="text-slate-200 text-sm sm:text-base leading-relaxed text-center max-w-2xl mx-auto">
+            <h1 className="fluid-h1 text-white">Provisional Admission Registration</h1>
+            <p className="text-slate-300 text-sm sm:text-base leading-relaxed text-center max-w-2xl mx-auto">
               {admissions?.tagline || "Affiliated to Bengaluru North University. Build your career with our Integrated Degree Programme."}
             </p>
-            <div className="w-16 h-1 bg-[#FBBF24] mx-auto rounded-full" />
           </div>
         </div>
       </div>
 
       {/* Main Content */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+      <div className="container-site py-12 sm:py-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
           {/* Left Column (5/12) */}
           <div className="lg:col-span-5 space-y-6">
             <div className="academic-card p-6 sm:p-8 space-y-5">
-              <div className="flex items-center gap-2.5 border-b border-slate-100 pb-3">
-                <Info size={20} className="text-[#F59E0B] shrink-0" />
-                <h2 className="text-lg font-extrabold text-[#1E3A8A] font-display">
+              <div className="flex items-center gap-2.5 border-b border-[#E5EAF1] pb-3">
+                <Info size={20} className="text-[#3157D5] shrink-0" />
+                <h2 className="text-lg font-bold text-[#14213D] font-display">
                   Admissions Information
                 </h2>
               </div>
 
               <div className="space-y-1.5">
-                <p className="text-[11px] text-slate-400 uppercase font-bold tracking-wider">
+                <p className="text-[11px] font-mono text-[#68758A] uppercase tracking-wider">
                   Enrollment Cycle
                 </p>
-                <p className="text-sm sm:text-base font-extrabold text-[#1E3A8A] text-left">
+                <p className="text-sm sm:text-base font-bold text-[#14213D] text-left">
                   {admissions?.status || "Admissions Open for Academic Year 2026–27"}
                 </p>
               </div>
 
               <div className="space-y-1.5">
-                <p className="text-[11px] text-slate-400 uppercase font-bold tracking-wider">
+                <p className="text-[11px] font-mono text-[#68758A] uppercase tracking-wider">
                   Eligibility Criteria
                 </p>
-                <p className="text-slate-600 text-xs sm:text-sm leading-relaxed text-left">
+                <p className="text-[#475569] text-xs sm:text-sm leading-relaxed text-left">
                   {admissions?.eligibility ||
                     "Candidates who have passed 10+2 / Karnataka PUC or equivalent examination from a recognized board are eligible to apply."}
                 </p>
               </div>
 
-              <div className="pt-4 border-t border-slate-100 flex items-center gap-2.5 text-xs text-slate-500 font-medium">
-                <Clock size={15} className="text-[#F59E0B] shrink-0" />
+              <div className="pt-4 border-t border-[#E5EAF1] flex items-center gap-2.5 text-xs text-[#68758A] font-medium">
+                <Clock size={15} className="text-[#13B8A6] shrink-0" />
                 <span>Admissions closing shortly for current batch</span>
               </div>
             </div>
 
             <div className="academic-card p-6 sm:p-8 space-y-5">
-              <h2 className="text-lg font-extrabold font-display text-[#1E3A8A] flex items-center gap-2.5 border-b border-slate-100 pb-3">
-                <ClipboardList className="text-[#F59E0B] shrink-0" size={20} />
+              <h2 className="text-lg font-bold font-display text-[#14213D] flex items-center gap-2.5 border-b border-[#E5EAF1] pb-3">
+                <ClipboardList className="text-[#3157D5] shrink-0" size={20} />
                 <span>3-Step Simple Process</span>
               </h2>
 
@@ -609,14 +599,14 @@ export default function Admissions({
                   ]
                 ).map((step, index) => (
                   <div key={index} className="flex gap-3.5 items-start">
-                    <div className="w-8 h-8 rounded-lg bg-amber-50 text-[#1E3A8A] border border-amber-200 font-extrabold text-xs flex items-center justify-center shrink-0">
+                    <div className="w-8 h-8 rounded-[8px] bg-[#F7F9FC] text-[#3157D5] border border-[#E5EAF1] font-mono font-bold text-xs flex items-center justify-center shrink-0">
                       {step.num}
                     </div>
                     <div>
-                      <h3 className="text-xs sm:text-sm font-bold text-[#1E3A8A] leading-snug">
+                      <h3 className="text-xs sm:text-sm font-bold text-[#14213D] leading-snug">
                         {step.title}
                       </h3>
-                      <p className="text-slate-600 text-xs mt-1 leading-relaxed text-left">
+                      <p className="text-[#475569] text-xs mt-1 leading-relaxed text-left">
                         {step.desc}
                       </p>
                     </div>

@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
-import { motion, AnimatePresence } from "motion/react";
+import { motion, AnimatePresence, useReducedMotion } from "motion/react";
 import { MessageSquare, X, Send, Trash2, Copy, Check, CornerDownRight } from "lucide-react";
 import { CHATBOT_CONFIG } from "../../config/chatbot_config.js";
 import searchIndex from "../knowledge/search_index.json";
@@ -11,10 +11,10 @@ export default function Chatbot() {
   const [isTyping, setIsTyping] = useState(false);
   const [copiedId, setCopiedId] = useState(null);
   const [previousCategory, setPreviousCategory] = useState(null);
+  const reducedMotion = useReducedMotion();
 
   const messagesEndRef = useRef(null);
 
-  // Initialize with welcome message and suggested questions
   useEffect(() => {
     const savedMessages = localStorage.getItem("svc_chatbot_history");
     if (savedMessages) {
@@ -39,19 +39,16 @@ export default function Chatbot() {
     ]);
   }, []);
 
-  // Save history to localStorage
   useEffect(() => {
     if (messages.length > 0) {
       localStorage.setItem("svc_chatbot_history", JSON.stringify(messages));
     }
   }, [messages]);
 
-  // Auto-scroll
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages, isTyping]);
 
-  // Close on Escape
   useEffect(() => {
     if (!isOpen) return;
     const onKeyDown = (e) => {
@@ -65,9 +62,7 @@ export default function Chatbot() {
     handleSendMessage(question);
   };
 
-  const normalize = (str) => {
-    return str.toLowerCase().replace(/[^a-z0-9]/g, "");
-  };
+  const normalize = (str) => str.toLowerCase().replace(/[^a-z0-9]/g, "");
 
   const STOP_WORDS = new Set([
     "does", "the", "college", "what", "is", "a", "of", "in", "to", "for", "and",
@@ -75,7 +70,7 @@ export default function Chatbot() {
     "there", "do", "have", "with", "their", "its", "they", "it", "who", "your"
   ]);
 
-  // Local Search Matching Algorithm over search_index.json
+  // Local keyword search matching over search_index.json
   const retrieveAnswer = (query) => {
     const lowerQuery = query.toLowerCase().trim();
     const cleanQuery = lowerQuery.replace(/[?.!,;:]/g, "");
@@ -223,7 +218,7 @@ export default function Chatbot() {
 
       setMessages((prev) => [...prev, botMsg]);
       setIsTyping(false);
-    }, 500);
+    }, 450);
   };
 
   const clearHistory = () => {
@@ -276,7 +271,7 @@ export default function Chatbot() {
           return txt.split("**").map((part, i) => {
             if (i % 2 === 1) {
               return (
-                <strong key={i} className="font-bold text-[#1E3A8A]">
+                <strong key={i} className="font-semibold text-[#14213D]">
                   {part}
                 </strong>
               );
@@ -298,7 +293,7 @@ export default function Chatbot() {
               href={lm.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[#1E3A8A] underline font-semibold hover:text-amber-600 transition-colors"
+              className="text-[#3157D5] underline font-medium hover:text-[#2546B8] transition-colors"
             >
               {lm.text}
             </a>
@@ -315,7 +310,7 @@ export default function Chatbot() {
 
       if (isListItem) {
         return (
-          <li key={idx} className="ml-4 list-disc mb-1 text-slate-700 text-left">
+          <li key={idx} className="ml-4 list-disc mb-1 text-[#475569] text-left">
             {formatSpans(content)}
           </li>
         );
@@ -323,14 +318,14 @@ export default function Chatbot() {
 
       if (content.trim().startsWith("###")) {
         return (
-          <h4 key={idx} className="font-extrabold text-[#1E3A8A] mt-2 mb-1 text-sm font-display text-left">
+          <h4 key={idx} className="font-bold text-[#14213D] mt-2 mb-1 text-sm font-display text-left">
             {formatSpans(content.replace("###", ""))}
           </h4>
         );
       }
 
       return (
-        <p key={idx} className="mb-1.5 leading-relaxed text-slate-700 text-left">
+        <p key={idx} className="mb-1.5 leading-relaxed text-[#475569] text-left">
           {formatSpans(content)}
         </p>
       );
@@ -343,16 +338,16 @@ export default function Chatbot() {
       <button
         type="button"
         onClick={() => setIsOpen(!isOpen)}
-        className="w-13 h-13 rounded-full shadow-lg flex items-center justify-center cursor-pointer bg-[#1E3A8A] hover:bg-[#0B192C] text-[#FBBF24] relative focus:outline-none border-2 border-amber-400/50 transition-colors"
+        className="w-13 h-13 rounded-full shadow-[0_8px_24px_rgba(20,33,61,0.22)] flex items-center justify-center cursor-pointer bg-[#3157D5] hover:bg-[#2546B8] text-white relative border border-white/20 transition-colors"
         aria-label={isOpen ? "Close Campus Help Assistant" : "Open Campus Help Assistant"}
         aria-expanded={isOpen}
       >
         {isOpen ? (
-          <X className="w-5 h-5 text-[#FBBF24]" />
+          <X className="w-5 h-5" />
         ) : (
           <div className="relative">
-            <MessageSquare className="w-5 h-5 text-[#FBBF24]" />
-            <span className="absolute -top-1 -right-1 w-2.5 h-2.5 bg-[#F59E0B] rounded-full border border-[#1E3A8A]" />
+            <MessageSquare className="w-5 h-5" />
+            <span className="absolute -top-1 -right-1 w-2.5 h-2.5 bg-[#13B8A6] rounded-full border border-[#3157D5]" />
           </div>
         )}
       </button>
@@ -361,18 +356,18 @@ export default function Chatbot() {
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            initial={{ opacity: 0, y: 12, scale: 0.98 }}
+            initial={reducedMotion ? false : { opacity: 0, y: 10, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 12, scale: 0.98 }}
+            exit={reducedMotion ? undefined : { opacity: 0, y: 10, scale: 0.98 }}
             transition={{ duration: 0.18, ease: "easeOut" }}
             role="dialog"
             aria-label="Campus Help Assistant"
-            className="fixed bottom-20 right-3 sm:right-6 w-[calc(100vw-1.5rem)] sm:w-[400px] max-w-[400px] h-[min(75vh,540px)] max-h-[calc(100dvh-6.5rem)] rounded-2xl shadow-2xl border border-slate-200 overflow-hidden flex flex-col bg-white z-50"
+            className="fixed bottom-20 right-3 sm:right-6 w-[calc(100vw-1.5rem)] sm:w-[400px] max-w-[400px] h-[min(75vh,540px)] max-h-[calc(100dvh-6.5rem)] rounded-[16px] shadow-[0_16px_40px_rgba(20,33,61,0.18)] border border-[#E5EAF1] overflow-hidden flex flex-col bg-[#FFFFFF] z-50"
           >
             {/* Header */}
-            <div className="px-4 py-3.5 bg-[#0B192C] text-white flex items-center justify-between border-b border-amber-400/20 shrink-0">
+            <div className="px-4 py-3.5 bg-[#14213D] text-white flex items-center justify-between border-b border-white/10 shrink-0">
               <div className="flex items-center gap-3 min-w-0">
-                <div className="w-9 h-9 rounded-xl bg-[#1E3A8A] border border-amber-400/40 flex items-center justify-center font-extrabold text-[#FBBF24] text-xs shrink-0">
+                <div className="w-9 h-9 rounded-[10px] bg-[#3157D5] flex items-center justify-center font-bold text-white text-xs shrink-0 font-mono">
                   SVC
                 </div>
                 <div className="min-w-0">
@@ -380,7 +375,7 @@ export default function Chatbot() {
                     {CHATBOT_CONFIG.name}
                   </h3>
                   <span className="text-[11px] text-slate-300 flex items-center gap-1.5 mt-0.5">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#13B8A6] shrink-0" />
                     <span>Instant Campus Q&amp;A</span>
                   </span>
                 </div>
@@ -391,7 +386,7 @@ export default function Chatbot() {
                   <button
                     type="button"
                     onClick={clearHistory}
-                    className="p-2 hover:bg-white/10 rounded-lg transition-colors cursor-pointer text-slate-300 hover:text-white"
+                    className="p-2 hover:bg-white/10 rounded-[8px] transition-colors cursor-pointer text-slate-300 hover:text-white"
                     title="Clear Conversation"
                     aria-label="Clear Conversation"
                   >
@@ -401,7 +396,7 @@ export default function Chatbot() {
                 <button
                   type="button"
                   onClick={() => setIsOpen(false)}
-                  className="p-2 hover:bg-white/10 rounded-lg transition-colors cursor-pointer text-slate-300 hover:text-white"
+                  className="p-2 hover:bg-white/10 rounded-[8px] transition-colors cursor-pointer text-slate-300 hover:text-white"
                   aria-label="Close Chat"
                 >
                   <X className="w-4 h-4" />
@@ -410,7 +405,7 @@ export default function Chatbot() {
             </div>
 
             {/* Messages Body */}
-            <div className="flex-grow p-4 overflow-y-auto space-y-4 bg-slate-50">
+            <div className="flex-grow p-4 overflow-y-auto space-y-4 bg-[#F7F9FC]">
               {messages.map((msg) => (
                 <div key={msg.id} className="space-y-2">
                   <div
@@ -419,16 +414,16 @@ export default function Chatbot() {
                     }`}
                   >
                     {msg.sender === "bot" && (
-                      <div className="w-7 h-7 rounded-lg bg-[#1E3A8A] text-[#FBBF24] flex items-center justify-center text-[10px] font-extrabold shrink-0 mt-0.5">
+                      <div className="w-7 h-7 rounded-[8px] bg-[#14213D] text-white flex items-center justify-center text-[10px] font-mono font-bold shrink-0 mt-0.5">
                         SVC
                       </div>
                     )}
 
                     <div
-                      className={`p-3 max-w-[82%] rounded-2xl text-xs sm:text-[13px] relative group shadow-xs ${
+                      className={`p-3 max-w-[82%] rounded-[14px] text-xs sm:text-[13px] relative shadow-2xs ${
                         msg.sender === "user"
-                          ? "rounded-tr-xs bg-[#1E3A8A] text-white"
-                          : "rounded-tl-xs bg-white border border-slate-200/90 text-slate-800"
+                          ? "rounded-tr-[4px] bg-[#3157D5] text-white"
+                          : "rounded-tl-[4px] bg-[#FFFFFF] border border-[#E5EAF1] text-[#202B3C]"
                       }`}
                     >
                       <div>
@@ -443,13 +438,13 @@ export default function Chatbot() {
                         <button
                           type="button"
                           onClick={() => copyToClipboard(msg.text, msg.id)}
-                          className="mt-1.5 inline-flex items-center gap-1 text-[10px] font-semibold text-slate-400 hover:text-[#1E3A8A] transition-colors cursor-pointer"
+                          className="mt-1.5 inline-flex items-center gap-1 text-[10px] font-medium text-[#68758A] hover:text-[#3157D5] transition-colors cursor-pointer"
                           title="Copy Answer"
                         >
                           {copiedId === msg.id ? (
                             <>
-                              <Check className="w-3 h-3 text-emerald-600" />
-                              <span className="text-emerald-600">Copied</span>
+                              <Check className="w-3 h-3 text-[#13B8A6]" />
+                              <span className="text-[#13B8A6]">Copied</span>
                             </>
                           ) : (
                             <>
@@ -461,8 +456,8 @@ export default function Chatbot() {
                       )}
 
                       <div
-                        className={`text-[10px] mt-1 text-right ${
-                          msg.sender === "user" ? "text-blue-200" : "text-slate-400"
+                        className={`text-[10px] mt-1 text-right font-mono ${
+                          msg.sender === "user" ? "text-blue-100" : "text-[#68758A]"
                         }`}
                       >
                         {msg.timestamp}
@@ -481,9 +476,9 @@ export default function Chatbot() {
                             type="button"
                             key={sIdx}
                             onClick={() => handleSuggestionClick(sug)}
-                            className="text-[11px] px-3 py-1.5 bg-white hover:bg-amber-50 border border-slate-200 hover:border-amber-300 text-[#1E3A8A] rounded-xl transition-colors text-left cursor-pointer inline-flex items-center gap-1 font-medium"
+                            className="text-[11px] px-3 py-1.5 bg-[#FFFFFF] hover:bg-[#F1F5F9] border border-[#E5EAF1] hover:border-[#3157D5]/40 text-[#3157D5] rounded-[10px] transition-colors text-left cursor-pointer inline-flex items-center gap-1 font-medium"
                           >
-                            <CornerDownRight className="w-3 h-3 text-[#F59E0B] shrink-0" />
+                            <CornerDownRight className="w-3 h-3 text-[#13B8A6] shrink-0" />
                             <span>{sug}</span>
                           </button>
                         ))}
@@ -494,14 +489,14 @@ export default function Chatbot() {
 
               {isTyping && (
                 <div className="flex items-start gap-2.5">
-                  <div className="w-7 h-7 rounded-lg bg-[#1E3A8A] text-[#FBBF24] flex items-center justify-center text-[10px] font-extrabold shrink-0">
+                  <div className="w-7 h-7 rounded-[8px] bg-[#14213D] text-white flex items-center justify-center text-[10px] font-mono font-bold shrink-0">
                     SVC
                   </div>
-                  <div className="bg-white border border-slate-200 rounded-2xl rounded-tl-xs px-4 py-3 shadow-xs">
+                  <div className="bg-[#FFFFFF] border border-[#E5EAF1] rounded-[14px] rounded-tl-[4px] px-4 py-3 shadow-2xs">
                     <div className="flex gap-1.5 items-center">
-                      <span className="w-1.5 h-1.5 rounded-full bg-slate-400 animate-bounce [animation-delay:-0.3s]" />
-                      <span className="w-1.5 h-1.5 rounded-full bg-slate-400 animate-bounce [animation-delay:-0.15s]" />
-                      <span className="w-1.5 h-1.5 rounded-full bg-slate-400 animate-bounce" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#68758A] animate-bounce [animation-delay:-0.3s]" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#68758A] animate-bounce [animation-delay:-0.15s]" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#68758A] animate-bounce" />
                     </div>
                   </div>
                 </div>
@@ -510,7 +505,7 @@ export default function Chatbot() {
             </div>
 
             {/* Input Footer */}
-            <div className="p-3 bg-white border-t border-slate-200 flex items-center gap-2 shrink-0">
+            <div className="p-3 bg-[#FFFFFF] border-t border-[#E5EAF1] flex items-center gap-2 shrink-0">
               <input
                 type="text"
                 value={input}
@@ -523,13 +518,13 @@ export default function Chatbot() {
                 }}
                 placeholder="Ask about courses, admissions, or location..."
                 aria-label="Ask a question"
-                className="flex-grow px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm focus:outline-none focus:border-[#1E3A8A] focus:bg-white transition-colors text-slate-800"
+                className="form-input py-2.5 text-xs sm:text-sm"
               />
               <button
                 type="button"
                 onClick={() => handleSendMessage()}
                 disabled={!input.trim()}
-                className="p-2.5 min-w-[40px] min-h-[40px] flex items-center justify-center rounded-xl cursor-pointer bg-[#1E3A8A] hover:bg-[#0B192C] text-[#FBBF24] disabled:bg-slate-200 disabled:text-slate-400 disabled:cursor-not-allowed transition-colors"
+                className="p-2.5 min-w-[42px] min-h-[42px] flex items-center justify-center rounded-[10px] cursor-pointer bg-[#3157D5] hover:bg-[#2546B8] text-white disabled:bg-[#F1F5F9] disabled:text-[#68758A] disabled:cursor-not-allowed transition-colors shrink-0"
                 title="Send Message"
                 aria-label="Send Message"
               >

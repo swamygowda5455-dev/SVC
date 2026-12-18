@@ -1,6 +1,16 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { Phone, Mail, MapPin, Facebook, Twitter, Linkedin, Instagram, Award, ArrowUp } from "lucide-react";
+import {
+  Phone,
+  Mail,
+  MapPin,
+  Facebook,
+  Twitter,
+  Linkedin,
+  Instagram,
+  Award,
+  ArrowUp
+} from "lucide-react";
 import logo from "@/assets/Sri Vidhya Education logo final (quillbot.com).jpg";
 
 export default function Footer({ branding, courses }) {
@@ -11,37 +21,35 @@ export default function Footer({ branding, courses }) {
   const phoneHref = `tel:${(branding?.phone || "+91 94481 23456").replace(/\s+/g, "")}`;
 
   return (
-    <footer className="bg-[#0B192C] text-slate-300 text-xs border-t border-amber-400/20 pt-14 sm:pt-16 pb-8 relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 sm:space-y-12">
-
+    <footer className="bg-[#14213D] text-slate-300 text-xs border-t border-white/10 pt-14 sm:pt-16 pb-8 relative">
+      <div className="max-w-[1280px] mx-auto px-5 sm:px-7 lg:px-10 space-y-10 sm:space-y-12">
         {/* Main Footer Sitemap Grid (4-Column Institutional Layout) */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10 pb-10 sm:pb-12 border-b border-white/10">
-
           {/* Column 1 (4/12): Brand & Institutional Intro */}
           <div className="lg:col-span-4 space-y-5">
             <div className="flex items-center gap-3.5">
               <img
                 src={logo}
                 alt="Sri Vidya Chetana Logo"
-                className="w-13 h-13 object-contain rounded-xl bg-white p-1 border border-amber-400/40 shadow-sm shrink-0"
+                className="w-12 h-12 object-contain rounded-[10px] bg-white p-1 border border-white/20 shrink-0"
               />
               <div>
-                <h4 className="text-white text-base sm:text-lg font-extrabold tracking-tight font-display uppercase leading-snug">
+                <h4 className="text-white text-base sm:text-lg font-bold tracking-tight font-display leading-snug">
                   {branding.collegeName}
                 </h4>
-                <p className="text-[10px] uppercase tracking-[0.16em] text-amber-400 font-bold mt-0.5">
+                <p className="text-[11px] text-[#13B8A6] font-medium mt-0.5">
                   {branding.tagline}
                 </p>
               </div>
             </div>
 
-            <p className="text-slate-400 text-xs leading-relaxed max-w-sm text-left">
+            <p className="text-slate-300 text-xs leading-relaxed max-w-sm text-left">
               {branding.shortIntro}
             </p>
 
             {/* Accreditation Pill Tag */}
-            <div className="inline-flex items-center gap-2 bg-amber-400/10 border border-amber-400/30 px-3.5 py-1.5 rounded-full text-amber-300 text-[10px] font-bold tracking-wider uppercase">
-              <Award size={14} className="text-amber-400 shrink-0" />
+            <div className="inline-flex items-center gap-2 bg-white/5 border border-white/15 px-3.5 py-1.5 rounded-full text-slate-200 text-[11px] font-medium">
+              <Award size={14} className="text-[#13B8A6] shrink-0" />
               <span>Affiliated to Bengaluru North University</span>
             </div>
 
@@ -52,7 +60,7 @@ export default function Footer({ branding, courses }) {
                 target="_blank"
                 rel="noreferrer"
                 aria-label="Facebook"
-                className="w-9 h-9 rounded-lg bg-white/5 hover:bg-[#FBBF24] text-slate-300 hover:text-[#0B192C] border border-white/10 flex items-center justify-center transition-colors"
+                className="w-9 h-9 rounded-[8px] bg-white/5 hover:bg-[#3157D5] text-slate-300 hover:text-white border border-white/10 flex items-center justify-center transition-colors"
               >
                 <Facebook size={16} />
               </a>
@@ -61,7 +69,7 @@ export default function Footer({ branding, courses }) {
                 target="_blank"
                 rel="noreferrer"
                 aria-label="Twitter"
-                className="w-9 h-9 rounded-lg bg-white/5 hover:bg-[#FBBF24] text-slate-300 hover:text-[#0B192C] border border-white/10 flex items-center justify-center transition-colors"
+                className="w-9 h-9 rounded-[8px] bg-white/5 hover:bg-[#3157D5] text-slate-300 hover:text-white border border-white/10 flex items-center justify-center transition-colors"
               >
                 <Twitter size={16} />
               </a>
@@ -70,7 +78,7 @@ export default function Footer({ branding, courses }) {
                 target="_blank"
                 rel="noreferrer"
                 aria-label="LinkedIn"
-                className="w-9 h-9 rounded-lg bg-white/5 hover:bg-[#FBBF24] text-slate-300 hover:text-[#0B192C] border border-white/10 flex items-center justify-center transition-colors"
+                className="w-9 h-9 rounded-[8px] bg-white/5 hover:bg-[#3157D5] text-slate-300 hover:text-white border border-white/10 flex items-center justify-center transition-colors"
               >
                 <Linkedin size={16} />
               </a>
@@ -79,7 +87,7 @@ export default function Footer({ branding, courses }) {
                 target="_blank"
                 rel="noreferrer"
                 aria-label="Instagram"
-                className="w-9 h-9 rounded-lg bg-white/5 hover:bg-[#FBBF24] text-slate-300 hover:text-[#0B192C] border border-white/10 flex items-center justify-center transition-colors"
+                className="w-9 h-9 rounded-[8px] bg-white/5 hover:bg-[#3157D5] text-slate-300 hover:text-white border border-white/10 flex items-center justify-center transition-colors"
               >
                 <Instagram size={16} />
               </a>
@@ -88,49 +96,67 @@ export default function Footer({ branding, courses }) {
 
           {/* Column 2 (2/12): Quick Navigation */}
           <div className="lg:col-span-2 space-y-4">
-            <h5 className="text-amber-400 text-xs font-extrabold uppercase tracking-[0.18em] font-display pb-2 border-b border-white/10">
+            <h5 className="text-white text-xs font-semibold uppercase tracking-wider font-display pb-2 border-b border-white/10">
               Quick Links
             </h5>
-            <ul className="space-y-2.5 text-xs text-slate-300 font-medium">
+            <ul className="space-y-2.5 text-xs text-slate-300 font-normal">
               <li>
-                <Link to="/about" className="hover:text-amber-300 transition-colors inline-block">About Us</Link>
+                <Link to="/about" className="hover:text-white transition-colors inline-block">
+                  About Us
+                </Link>
               </li>
               <li>
-                <Link to="/courses" className="hover:text-amber-300 transition-colors inline-block">Degree Courses</Link>
+                <Link to="/courses" className="hover:text-white transition-colors inline-block">
+                  Degree Courses
+                </Link>
               </li>
               <li>
-                <Link to="/competitive-exams" className="hover:text-amber-300 transition-colors inline-block">Competitive Exams</Link>
+                <Link to="/competitive-exams" className="hover:text-white transition-colors inline-block">
+                  Competitive Exams
+                </Link>
               </li>
               <li>
-                <Link to="/admissions" className="hover:text-amber-300 transition-colors inline-block">Admissions 2026-27</Link>
+                <Link to="/admissions" className="hover:text-white transition-colors inline-block">
+                  Admissions 2026-27
+                </Link>
               </li>
               <li>
-                <Link to="/recent-news" className="hover:text-amber-300 transition-colors inline-block">Recent News</Link>
+                <Link to="/recent-news" className="hover:text-white transition-colors inline-block">
+                  Recent News
+                </Link>
               </li>
               <li>
-                <Link to="/job-updates" className="hover:text-amber-300 transition-colors inline-block">Job Recruitment Alerts</Link>
+                <Link to="/job-updates" className="hover:text-white transition-colors inline-block">
+                  Job Recruitment Alerts
+                </Link>
               </li>
               <li>
-                <Link to="/downloads" className="hover:text-amber-300 transition-colors inline-block">Downloads</Link>
+                <Link to="/downloads" className="hover:text-white transition-colors inline-block">
+                  Downloads
+                </Link>
               </li>
               <li>
-                <Link to="/gallery" className="hover:text-amber-300 transition-colors inline-block">Campus Gallery</Link>
+                <Link to="/gallery" className="hover:text-white transition-colors inline-block">
+                  Campus Gallery
+                </Link>
               </li>
               <li>
-                <Link to="/contact" className="hover:text-amber-300 transition-colors inline-block">Contact Us</Link>
+                <Link to="/contact" className="hover:text-white transition-colors inline-block">
+                  Contact Us
+                </Link>
               </li>
               <li>
-                <Link to="/terms-and-conditions" className="hover:text-amber-300 transition-colors inline-block">
+                <Link to="/terms-and-conditions" className="hover:text-white transition-colors inline-block">
                   Terms &amp; Conditions
                 </Link>
               </li>
               <li>
-                <Link to="/privacy-policy" className="hover:text-amber-300 transition-colors inline-block">
+                <Link to="/privacy-policy" className="hover:text-white transition-colors inline-block">
                   Privacy Policy
                 </Link>
               </li>
               <li>
-                <Link to="/refund-policy" className="hover:text-amber-300 transition-colors inline-block">
+                <Link to="/refund-policy" className="hover:text-white transition-colors inline-block">
                   Refund Policy
                 </Link>
               </li>
@@ -139,15 +165,15 @@ export default function Footer({ branding, courses }) {
 
           {/* Column 3 (3/12): Academic Programs */}
           <div className="lg:col-span-3 space-y-4">
-            <h5 className="text-amber-400 text-xs font-extrabold uppercase tracking-[0.18em] font-display pb-2 border-b border-white/10">
+            <h5 className="text-white text-xs font-semibold uppercase tracking-wider font-display pb-2 border-b border-white/10">
               Academic Offerings
             </h5>
-            <ul className="space-y-2.5 text-xs text-slate-300 font-medium">
+            <ul className="space-y-2.5 text-xs text-slate-300 font-normal">
               {courses.slice(0, 5).map((c) => (
                 <li key={c.id}>
                   <Link
                     to={`/courses/${c.slug || c.id}`}
-                    className="hover:text-amber-300 transition-colors block truncate max-w-[260px]"
+                    className="hover:text-white transition-colors block truncate max-w-[260px]"
                   >
                     {c.name}
                   </Link>
@@ -158,35 +184,34 @@ export default function Footer({ branding, courses }) {
 
           {/* Column 4 (3/12): Contact Details */}
           <div className="lg:col-span-3 space-y-4">
-            <h5 className="text-amber-400 text-xs font-extrabold uppercase tracking-[0.18em] font-display pb-2 border-b border-white/10">
+            <h5 className="text-white text-xs font-semibold uppercase tracking-wider font-display pb-2 border-b border-white/10">
               Contact Us
             </h5>
-            <ul className="space-y-3.5 text-xs text-slate-300 font-medium">
+            <ul className="space-y-3.5 text-xs text-slate-300 font-normal">
               <li className="flex items-start gap-3">
-                <span className="w-7 h-7 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center shrink-0 mt-0.5">
-                  <MapPin size={14} className="text-amber-400" />
+                <span className="w-8 h-8 rounded-[8px] bg-white/5 border border-white/10 flex items-center justify-center shrink-0 mt-0.5">
+                  <MapPin size={15} className="text-[#13B8A6]" />
                 </span>
                 <span className="leading-relaxed">{branding.address}</span>
               </li>
               <li className="flex items-center gap-3">
-                <span className="w-7 h-7 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center shrink-0">
-                  <Phone size={14} className="text-amber-400" />
+                <span className="w-8 h-8 rounded-[8px] bg-white/5 border border-white/10 flex items-center justify-center shrink-0">
+                  <Phone size={15} className="text-[#13B8A6]" />
                 </span>
-                <a href={phoneHref} className="hover:text-amber-300 transition-colors">
+                <a href={phoneHref} className="hover:text-white transition-colors">
                   {branding.phone}
                 </a>
               </li>
               <li className="flex items-center gap-3">
-                <span className="w-7 h-7 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center shrink-0">
-                  <Mail size={14} className="text-amber-400" />
+                <span className="w-8 h-8 rounded-[8px] bg-white/5 border border-white/10 flex items-center justify-center shrink-0">
+                  <Mail size={15} className="text-[#13B8A6]" />
                 </span>
-                <a href={`mailto:${branding.email}`} className="hover:text-amber-300 transition-colors truncate">
+                <a href={`mailto:${branding.email}`} className="hover:text-white transition-colors truncate">
                   {branding.email}
                 </a>
               </li>
             </ul>
           </div>
-
         </div>
 
         {/* Footer Bottom Copyright & Links */}
@@ -196,26 +221,26 @@ export default function Footer({ branding, courses }) {
           </p>
 
           <div className="flex flex-wrap items-center justify-center md:justify-end gap-x-5 gap-y-2">
-            <Link to="/terms-and-conditions" className="hover:text-amber-300 transition-colors">
+            <Link to="/terms-and-conditions" className="hover:text-white transition-colors">
               Terms &amp; Conditions
             </Link>
-            <Link to="/privacy-policy" className="hover:text-amber-300 transition-colors">
+            <Link to="/privacy-policy" className="hover:text-white transition-colors">
               Privacy Policy
             </Link>
-            <Link to="/refund-policy" className="hover:text-amber-300 transition-colors">
+            <Link to="/refund-policy" className="hover:text-white transition-colors">
               Refund Policy
             </Link>
-            <Link to="/about" className="hover:text-amber-300 transition-colors">
+            <Link to="/about" className="hover:text-white transition-colors">
               Rules &amp; Regulations
             </Link>
-            <Link to="/contact" className="hover:text-amber-300 transition-colors">
+            <Link to="/contact" className="hover:text-white transition-colors">
               Academic Help Desk
             </Link>
 
             <button
               type="button"
               onClick={scrollToTop}
-              className="px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-[#FBBF24] text-amber-300 hover:text-[#0B192C] border border-white/10 transition-colors cursor-pointer inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider"
+              className="px-3 py-1.5 rounded-[8px] bg-white/5 hover:bg-[#3157D5] text-slate-200 hover:text-white border border-white/15 transition-colors cursor-pointer inline-flex items-center gap-1 text-[11px] font-semibold"
               title="Back to Top"
             >
               <span>Top</span>
@@ -223,7 +248,6 @@ export default function Footer({ branding, courses }) {
             </button>
           </div>
         </div>
-
       </div>
     </footer>
   );

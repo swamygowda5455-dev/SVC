@@ -61,7 +61,7 @@ export default function About() {
   ];
 
   return (
-    <div id="about" className="bg-slate-50 min-h-screen">
+    <div id="about" className="bg-[#F7F9FC] min-h-screen">
       <SEO
         title="About Us | Sri Vidya Chetana Degree College - History, Vision & Mission"
         description="Discover Sri Vidya Chetana Degree College, managed by Sri Vidya Chetana Educational & Charitable Trust (R.) and affiliated with Bengaluru North University. Learn about our vision, mission, and Trishul Learning Model."
@@ -75,90 +75,89 @@ export default function About() {
       {/* ===================================================================== */}
       {/* 1. ABOUT HERO BANNER                                                  */}
       {/* ===================================================================== */}
-      <section className="bg-[#0B192C] text-white border-b border-amber-400/20 py-14 sm:py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="bg-[#14213D] text-white border-b border-white/10 py-14 sm:py-20">
+        <div className="container-site">
           <div className="max-w-3xl mx-auto text-center space-y-4">
-            <span className="inline-block text-[#FBBF24] text-[11px] font-extrabold tracking-[0.2em] uppercase bg-amber-400/10 border border-amber-400/30 px-4 py-1.5 rounded-full">
-              ABOUT US
+            <span className="inline-block text-[#13B8A6] text-xs font-mono font-medium uppercase tracking-wider bg-white/5 border border-white/15 px-3.5 py-1 rounded-full">
+              About Us
             </span>
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight font-display leading-tight">
+            <h1 className="fluid-h1 text-white">
               About Sri Vidya Chetana Degree College
             </h1>
-            <p className="text-slate-200 text-sm sm:text-base leading-relaxed text-center max-w-2xl mx-auto">
+            <p className="text-slate-300 text-sm sm:text-base leading-relaxed text-center max-w-2xl mx-auto">
               Empowering students with academic excellence, competitive coaching, and values for lifelong success.
             </p>
-            <div className="w-16 h-1 bg-[#FBBF24] mx-auto rounded-full pt-0.5" />
           </div>
         </div>
       </section>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-14 sm:space-y-16">
+      <div className="container-site py-12 sm:py-16 space-y-12 sm:space-y-16">
         {/* ===================================================================== */}
         {/* 2. ABOUT THE COLLEGE (EDITORIAL LAYOUT)                               */}
         {/* ===================================================================== */}
         <section aria-labelledby="about-college-heading" className="academic-card p-6 sm:p-10 lg:p-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
             {/* Main Narrative */}
-            <div className="lg:col-span-8 space-y-5 text-slate-700 text-sm sm:text-base leading-relaxed text-left">
-              <div className="flex items-center gap-3 pb-3 border-b border-slate-100">
-                <div className="w-10 h-10 rounded-xl bg-amber-50 border border-amber-200 text-[#1E3A8A] flex items-center justify-center shrink-0">
+            <div className="lg:col-span-8 space-y-5 text-[#475569] text-sm sm:text-base leading-relaxed text-left">
+              <div className="flex items-center gap-3 pb-3 border-b border-[#E5EAF1]">
+                <div className="w-10 h-10 rounded-[10px] bg-[#F7F9FC] border border-[#E5EAF1] text-[#3157D5] flex items-center justify-center shrink-0">
                   <Building2 size={20} />
                 </div>
-                <h2 id="about-college-heading" className="text-2xl sm:text-3xl font-extrabold text-[#1E3A8A] font-display">
+                <h2 id="about-college-heading" className="fluid-h3 text-[#14213D]">
                   About the College
                 </h2>
               </div>
 
               {introParagraphs.slice(0, -1).map((para, idx) => (
-                <p key={idx} className="text-slate-600 leading-relaxed text-left">
+                <p key={idx} className="text-[#475569] leading-relaxed text-left">
                   {para}
                 </p>
               ))}
 
-              <div className="p-5 rounded-xl bg-slate-50 border-l-4 border-l-[#F59E0B] border border-slate-200/80">
-                <p className="font-bold text-[#1E3A8A] text-sm sm:text-base leading-relaxed text-left">
+              <div className="p-5 rounded-[12px] bg-[#F7F9FC] border-l-4 border-l-[#3157D5] border border-[#E5EAF1]">
+                <p className="font-semibold text-[#14213D] text-sm sm:text-base leading-relaxed text-left">
                   {introParagraphs[introParagraphs.length - 1]}
                 </p>
               </div>
             </div>
 
-            {/* Institutional Summary Sidebar (Factual Details from Text) */}
-            <aside className="lg:col-span-4 bg-slate-50 rounded-2xl border border-slate-200/90 p-6 space-y-5">
-              <div className="space-y-1 border-b border-slate-200 pb-3">
-                <span className="text-[10px] font-extrabold uppercase tracking-wider text-amber-700">
+            {/* Institutional Summary Sidebar */}
+            <aside className="lg:col-span-4 bg-[#F7F9FC] rounded-[16px] border border-[#E5EAF1] p-6 space-y-5">
+              <div className="space-y-1 border-b border-[#E5EAF1] pb-3">
+                <span className="text-[11px] font-mono font-medium uppercase tracking-wider text-[#13B8A6]">
                   Institutional Profile
                 </span>
-                <h3 className="text-base font-extrabold text-[#1E3A8A] font-display">
+                <h3 className="text-base font-bold text-[#14213D] font-display">
                   Key Academic Pillars
                 </h3>
               </div>
 
               <div className="space-y-4 text-xs sm:text-sm">
                 <div className="space-y-1">
-                  <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">Established</p>
-                  <p className="font-bold text-slate-800">2026</p>
+                  <p className="text-[11px] font-mono uppercase tracking-wider text-[#68758A]">Established</p>
+                  <p className="font-semibold text-[#202B3C]">2026</p>
                 </div>
 
                 <div className="space-y-1">
-                  <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">Managed By</p>
-                  <p className="font-semibold text-slate-800 leading-snug">
+                  <p className="text-[11px] font-mono uppercase tracking-wider text-[#68758A]">Managed By</p>
+                  <p className="font-semibold text-[#202B3C] leading-snug">
                     Sri Vidya Chetana Educational &amp; Charitable Trust (R.)
                   </p>
                 </div>
 
                 <div className="space-y-1">
-                  <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">Affiliation</p>
-                  <p className="font-semibold text-slate-800">Bengaluru North University</p>
+                  <p className="text-[11px] font-mono uppercase tracking-wider text-[#68758A]">Affiliation</p>
+                  <p className="font-semibold text-[#202B3C]">Bengaluru North University</p>
                 </div>
 
                 <div className="space-y-1">
-                  <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">Undergraduate Programmes</p>
-                  <p className="font-semibold text-slate-800">B.A., B.Com., B.Sc., BBA, and BCA</p>
+                  <p className="text-[11px] font-mono uppercase tracking-wider text-[#68758A]">Undergraduate Programmes</p>
+                  <p className="font-semibold text-[#202B3C]">B.A., B.Com., B.Sc., BBA, and BCA</p>
                 </div>
 
                 <div className="space-y-1">
-                  <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">Integrated Coaching</p>
-                  <p className="font-semibold text-slate-800 leading-snug">
+                  <p className="text-[11px] font-mono uppercase tracking-wider text-[#68758A]">Integrated Coaching</p>
+                  <p className="font-semibold text-[#202B3C] leading-snug">
                     UPSC (IAS/IPS/IFS), KPSC (KAS), Banking, SSC, Railways &amp; CA
                   </p>
                 </div>
@@ -174,35 +173,35 @@ export default function About() {
           {/* Vision Card */}
           <div className="academic-card p-6 sm:p-9 flex flex-col justify-between space-y-6 h-full">
             <div className="space-y-5">
-              <div className="flex items-center gap-3.5 border-b border-slate-100 pb-4">
-                <div className="w-11 h-11 rounded-xl bg-amber-50 text-amber-600 border border-amber-200 flex items-center justify-center shrink-0">
-                  <Eye size={22} />
+              <div className="flex items-center gap-3.5 border-b border-[#E5EAF1] pb-4">
+                <div className="w-11 h-11 rounded-[10px] bg-[#F7F9FC] text-[#3157D5] border border-[#E5EAF1] flex items-center justify-center shrink-0">
+                  <Eye size={20} />
                 </div>
                 <div>
-                  <span className="text-[11px] uppercase font-bold text-amber-700 tracking-wider">
+                  <span className="text-[11px] font-mono uppercase font-medium text-[#13B8A6] tracking-wider">
                     Institutional Roadmap
                   </span>
-                  <h2 className="text-2xl font-extrabold text-[#1E3A8A] font-display">
+                  <h2 className="text-2xl font-bold text-[#14213D] font-display">
                     Vision
                   </h2>
                 </div>
               </div>
 
-              <div className="p-4 sm:p-5 rounded-xl bg-amber-50/70 border border-amber-200 text-slate-800 font-semibold text-sm sm:text-base leading-relaxed italic border-l-4 border-l-[#F59E0B] text-left">
+              <div className="p-4 sm:p-5 rounded-[12px] bg-[#F7F9FC] border border-[#E5EAF1] text-[#202B3C] font-medium text-sm sm:text-base leading-relaxed italic border-l-4 border-l-[#13B8A6] text-left">
                 "To be a centre of excellence in higher education by empowering students with knowledge, skills, values, and leadership to become competent professionals, responsible citizens, and future leaders who contribute to nation-building."
               </div>
 
               <div className="space-y-3 pt-1">
-                <h3 className="text-xs font-extrabold text-[#1E3A8A] uppercase tracking-wider">
+                <h3 className="text-xs font-mono font-medium text-[#3157D5] uppercase tracking-wider">
                   Strategic Pillars
                 </h3>
                 <div className="space-y-3">
                   {visionPillars.map((pillar, idx) => (
-                    <div key={idx} className="flex items-start gap-3 text-slate-700 text-xs sm:text-sm">
-                      <CheckCircle2 size={17} className="text-[#F59E0B] shrink-0 mt-0.5" />
+                    <div key={idx} className="flex items-start gap-3 text-[#475569] text-xs sm:text-sm">
+                      <CheckCircle2 size={17} className="text-[#13B8A6] shrink-0 mt-0.5" />
                       <div className="text-left">
-                        <strong className="font-bold text-slate-900">{pillar.title}: </strong>
-                        <span className="text-slate-600 leading-relaxed">{pillar.desc}</span>
+                        <strong className="font-semibold text-[#14213D]">{pillar.title}: </strong>
+                        <span className="text-[#475569] leading-relaxed">{pillar.desc}</span>
                       </div>
                     </div>
                   ))}
@@ -210,7 +209,7 @@ export default function About() {
               </div>
             </div>
 
-            <div className="pt-4 border-t border-slate-100 text-[11px] text-amber-700 font-bold tracking-wider uppercase">
+            <div className="pt-4 border-t border-[#E5EAF1] text-[11px] font-mono text-[#68758A] tracking-wider uppercase">
               Academic Excellence • Leadership • Nation Building
             </div>
           </div>
@@ -218,35 +217,35 @@ export default function About() {
           {/* Mission Card */}
           <div className="academic-card p-6 sm:p-9 flex flex-col justify-between space-y-6 h-full">
             <div className="space-y-5">
-              <div className="flex items-center gap-3.5 border-b border-slate-100 pb-4">
-                <div className="w-11 h-11 rounded-xl bg-blue-50 text-[#1E3A8A] border border-blue-200 flex items-center justify-center shrink-0">
-                  <Target size={22} />
+              <div className="flex items-center gap-3.5 border-b border-[#E5EAF1] pb-4">
+                <div className="w-11 h-11 rounded-[10px] bg-[#F7F9FC] text-[#3157D5] border border-[#E5EAF1] flex items-center justify-center shrink-0">
+                  <Target size={20} />
                 </div>
                 <div>
-                  <span className="text-[11px] uppercase font-bold text-[#1E3A8A] tracking-wider">
+                  <span className="text-[11px] font-mono uppercase font-medium text-[#3157D5] tracking-wider">
                     Core Commitments
                   </span>
-                  <h2 className="text-2xl font-extrabold text-[#1E3A8A] font-display">
+                  <h2 className="text-2xl font-bold text-[#14213D] font-display">
                     Mission
                   </h2>
                 </div>
               </div>
 
-              <div className="p-4 sm:p-5 rounded-xl bg-blue-50/60 border border-blue-200/80 text-slate-800 font-semibold text-sm sm:text-base leading-relaxed border-l-4 border-l-[#1E3A8A] text-left">
+              <div className="p-4 sm:p-5 rounded-[12px] bg-[#F7F9FC] border border-[#E5EAF1] text-[#202B3C] font-medium text-sm sm:text-base leading-relaxed border-l-4 border-l-[#3157D5] text-left">
                 Our core commitments to nurture student success, empower diverse communities, and deliver career-focused educational excellence.
               </div>
 
               <ul className="space-y-3 pt-1">
                 {missionList.map((item, idx) => (
-                  <li key={idx} className="flex items-start gap-3 text-slate-700 text-xs sm:text-sm font-medium">
-                    <CheckCircle2 size={17} className="text-[#F59E0B] shrink-0 mt-0.5" />
+                  <li key={idx} className="flex items-start gap-3 text-[#475569] text-xs sm:text-sm">
+                    <CheckCircle2 size={17} className="text-[#3157D5] shrink-0 mt-0.5" />
                     <span className="leading-relaxed text-left">{item}</span>
                   </li>
                 ))}
               </ul>
             </div>
 
-            <div className="pt-4 border-t border-slate-100 text-[11px] text-[#1E3A8A] font-bold tracking-wider uppercase">
+            <div className="pt-4 border-t border-[#E5EAF1] text-[11px] font-mono text-[#68758A] tracking-wider uppercase">
               Affordability • Integrated Learning • Inclusivity
             </div>
           </div>
@@ -257,19 +256,18 @@ export default function About() {
         {/* ===================================================================== */}
         <section aria-labelledby="core-values-heading" className="space-y-8">
           <div className="text-center max-w-2xl mx-auto space-y-3">
-            <span className="inline-block text-[#1E3A8A] text-[11px] font-extrabold tracking-[0.18em] uppercase bg-amber-50 border border-amber-300/80 px-4 py-1.5 rounded-full">
-              INSTITUTIONAL ETHOS
+            <span className="inline-block text-[#3157D5] text-xs font-mono font-medium uppercase tracking-wider bg-[#FFFFFF] border border-[#E5EAF1] px-3.5 py-1 rounded-full">
+              Institutional Ethos
             </span>
-            <h2 id="core-values-heading" className="text-2xl sm:text-3xl font-extrabold text-[#1E3A8A] font-display">
+            <h2 id="core-values-heading" className="fluid-h2 text-[#14213D]">
               Core Values
             </h2>
-            <p className="text-xs sm:text-sm text-slate-600 font-medium text-center">
+            <p className="text-xs sm:text-sm text-[#475569] text-center">
               The foundational principles guiding our educational excellence and student development.
             </p>
-            <div className="w-16 h-1 bg-[#F59E0B] mx-auto rounded-full" />
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {coreValues.map((val, idx) => {
               const IconComp = val.icon;
               return (
@@ -277,13 +275,13 @@ export default function About() {
                   key={idx}
                   className="academic-card p-6 space-y-3 flex flex-col justify-start"
                 >
-                  <div className="w-10 h-10 rounded-xl bg-amber-50 text-[#1E3A8A] border border-amber-200 flex items-center justify-center shrink-0">
-                    <IconComp size={20} />
+                  <div className="w-10 h-10 rounded-[10px] bg-[#F7F9FC] text-[#3157D5] border border-[#E5EAF1] flex items-center justify-center shrink-0">
+                    <IconComp size={19} />
                   </div>
-                  <h3 className="text-base font-bold text-[#1E3A8A] font-display">
+                  <h3 className="text-base font-bold text-[#14213D] font-display">
                     {val.title}
                   </h3>
-                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed text-left">
+                  <p className="text-xs sm:text-sm text-[#475569] leading-relaxed text-left">
                     {val.desc}
                   </p>
                 </div>
@@ -296,25 +294,25 @@ export default function About() {
         {/* 5. PRINCIPAL'S MESSAGE                                                */}
         {/* ===================================================================== */}
         <section aria-labelledby="principals-message-heading" className="academic-card p-6 sm:p-10 lg:p-12 space-y-6">
-          <div className="flex items-center gap-3.5 border-b border-slate-100 pb-4">
-            <div className="w-11 h-11 rounded-xl bg-amber-50 text-amber-600 border border-amber-200 flex items-center justify-center shrink-0">
-              <Quote size={22} />
+          <div className="flex items-center gap-3.5 border-b border-[#E5EAF1] pb-4">
+            <div className="w-11 h-11 rounded-[10px] bg-[#F7F9FC] text-[#3157D5] border border-[#E5EAF1] flex items-center justify-center shrink-0">
+              <Quote size={20} />
             </div>
             <div>
-              <p className="text-[11px] text-amber-700 font-bold uppercase tracking-wider">
+              <p className="text-[11px] font-mono text-[#13B8A6] font-medium uppercase tracking-wider">
                 Leadership Desk
               </p>
-              <h2 id="principals-message-heading" className="text-2xl font-extrabold text-[#1E3A8A] font-display">
+              <h2 id="principals-message-heading" className="fluid-h3 text-[#14213D]">
                 Principal's Message
               </h2>
             </div>
           </div>
 
-          <div className="space-y-4 text-slate-700 text-sm sm:text-base leading-relaxed text-left">
-            <p className="font-bold text-[#1E3A8A] text-base sm:text-lg text-left">
+          <div className="space-y-4 text-[#475569] text-sm sm:text-base leading-relaxed text-left max-w-4xl">
+            <p className="font-semibold text-[#14213D] text-base sm:text-lg text-left">
               Dear Students, Parents, and Well-Wishers,
             </p>
-            <p className="font-semibold text-slate-800 text-left">
+            <p className="font-semibold text-[#202B3C] text-left">
               Welcome to Sri Vidya Chetana Degree College.
             </p>
             <p className="text-left">
@@ -333,9 +331,9 @@ export default function About() {
               I wish you a rewarding, successful, and inspiring academic journey at Sri Vidya Chetana Degree College.
             </p>
 
-            <div className="pt-5 border-t border-slate-100 flex flex-col items-start gap-0.5 font-display">
-              <p className="font-extrabold text-base text-[#1E3A8A]">Principal</p>
-              <p className="text-amber-700 font-bold text-xs tracking-wider uppercase">
+            <div className="pt-5 border-t border-[#E5EAF1] flex flex-col items-start gap-0.5 font-display">
+              <p className="font-bold text-base text-[#14213D]">Principal</p>
+              <p className="text-[#3157D5] font-mono font-medium text-xs tracking-wider uppercase">
                 Sri Vidya Chetana Degree College
               </p>
             </div>
@@ -345,13 +343,13 @@ export default function About() {
         {/* ===================================================================== */}
         {/* 6. ADMISSIONS CTA                                                     */}
         {/* ===================================================================== */}
-        <section className="bg-[#0B192C] text-white rounded-2xl p-7 sm:p-10 border border-amber-400/25 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <section className="bg-[#14213D] text-white rounded-[22px] p-7 sm:p-10 border border-white/10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div className="space-y-2 max-w-2xl">
-            <span className="inline-flex items-center gap-1.5 text-amber-300 text-[11px] font-bold uppercase tracking-wider">
-              <GraduationCap size={15} />
+            <span className="inline-flex items-center gap-1.5 text-[#13B8A6] text-xs font-mono font-medium uppercase tracking-wider">
+              <GraduationCap size={16} />
               <span>Admissions Open for Academic Year 2026–27</span>
             </span>
-            <h2 className="text-xl sm:text-2xl font-extrabold text-white font-display">
+            <h2 className="fluid-h3 text-white">
               Begin Your Integrated Degree Journey at Sri Vidya Chetana
             </h2>
             <p className="text-slate-300 text-xs sm:text-sm leading-relaxed text-left">
@@ -362,13 +360,13 @@ export default function About() {
           <div className="flex flex-col sm:flex-row gap-3 w-full md:w-auto shrink-0">
             <Link
               to="/courses"
-              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 font-bold text-xs sm:text-sm transition-colors min-h-[44px]"
+              className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-[10px] bg-white/10 hover:bg-white/15 text-white border border-white/20 font-semibold text-xs sm:text-sm transition-colors min-h-[44px]"
             >
               <span>Explore Courses</span>
             </Link>
             <Link
               to="/admissions"
-              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#F59E0B] hover:bg-[#FBBF24] text-[#0B192C] font-extrabold text-xs sm:text-sm transition-colors min-h-[44px]"
+              className="btn-primary w-full sm:w-auto"
             >
               <span>Apply Now</span>
               <ArrowRight size={16} />

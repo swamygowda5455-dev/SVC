@@ -40,16 +40,16 @@ class ErrorBoundary extends Component {
       return (
         <div className="min-h-[60vh] flex items-center justify-center px-4 py-16 bg-slate-50">
           <div className="academic-card max-w-md p-8 text-center space-y-4">
-            <h1 className="text-xl font-extrabold text-[#1E3A8A] font-display">
+            <h1 className="text-xl font-bold text-[#14213D] font-display">
               Something Went Wrong
             </h1>
-            <p className="text-xs sm:text-sm text-slate-600 text-center">
+            <p className="text-xs sm:text-sm text-[#475569] text-center">
               An unexpected error occurred while loading this page. Please reload or return to the homepage.
             </p>
             <button
               type="button"
               onClick={() => window.location.assign("/")}
-              className="px-6 py-3 rounded-xl bg-[#1E3A8A] hover:bg-[#0B192C] text-[#FBBF24] font-bold text-xs cursor-pointer transition-colors"
+              className="btn-primary text-xs"
             >
               Return to Home
             </button>
@@ -64,33 +64,27 @@ class ErrorBoundary extends Component {
 // 404 Not Found Page
 function NotFoundPage() {
   return (
-    <div className="min-h-[65vh] flex items-center justify-center px-4 py-16 bg-slate-50">
+    <div className="min-h-[65vh] flex items-center justify-center px-4 py-16 bg-[#F7F9FC]">
       <SEO
         title="Page Not Found | Sri Vidya Chetana Degree College"
         description="The requested page could not be found on Sri Vidya Chetana Degree College."
         robots="noindex, nofollow"
       />
       <div className="academic-card max-w-lg w-full p-8 sm:p-10 text-center space-y-5">
-        <span className="inline-block text-xs font-extrabold uppercase tracking-widest px-3.5 py-1 rounded-full bg-amber-50 text-[#1E3A8A] border border-amber-200">
+        <span className="inline-block text-xs font-mono font-medium uppercase tracking-wider px-3.5 py-1 rounded-full bg-[#F7F9FC] text-[#3157D5] border border-[#E5EAF1]">
           404 • Page Not Found
         </span>
-        <h1 className="text-2xl sm:text-3xl font-extrabold text-[#1E3A8A] font-display">
+        <h1 className="text-2xl sm:text-3xl font-bold text-[#14213D] font-display">
           Page Not Found
         </h1>
-        <p className="text-xs sm:text-sm text-slate-600 leading-relaxed text-center">
+        <p className="text-xs sm:text-sm text-[#475569] leading-relaxed text-center">
           The page you are looking for may have been moved or does not exist.
         </p>
         <div className="flex flex-col sm:flex-row gap-3 justify-center pt-2">
-          <Link
-            to="/"
-            className="px-6 py-3 rounded-xl bg-[#1E3A8A] hover:bg-[#0B192C] text-[#FBBF24] font-bold text-xs transition-colors"
-          >
+          <Link to="/" className="btn-primary text-xs">
             Return to Home
           </Link>
-          <Link
-            to="/courses"
-            className="px-6 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-[#1E3A8A] font-bold text-xs transition-colors"
-          >
+          <Link to="/courses" className="btn-secondary text-xs">
             Explore Courses
           </Link>
         </div>
@@ -136,7 +130,7 @@ export default function App() {
   return (
     <BrowserRouter>
       <ScrollToTop />
-      <div className="min-h-screen flex flex-col bg-slate-50 relative selection:bg-blue-600 selection:text-white">
+      <div className="min-h-screen flex flex-col bg-[#F7F9FC] relative selection:bg-[#3157D5] selection:text-white">
         {/* Website Header */}
         <Header branding={cmsData.branding} />
 
@@ -146,7 +140,7 @@ export default function App() {
             <Suspense
               fallback={
                 <div className="min-h-[50vh] flex items-center justify-center">
-                  <div className="w-8 h-8 border-4 border-[#1E3A8A] border-t-amber-400 rounded-full animate-spin" />
+                  <div className="w-8 h-8 border-4 border-[#E5EAF1] border-t-[#3157D5] rounded-full animate-spin" />
                 </div>
               }
             >

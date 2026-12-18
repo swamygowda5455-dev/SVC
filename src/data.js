@@ -1,4 +1,5 @@
 // Initial CMS-editable content for Sri Vidya Chetana Degree College Prototype
+import sportsMeetImg from "../assets/sports-meet.jpg";
 
 export const INITIAL_CMS_DATA = {
   // 1. General Branding and Contact Information
@@ -32,7 +33,7 @@ export const INITIAL_CMS_DATA = {
       },
       {
         id: "hero-2",
-        image: "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1600&q=80",
+        image: "https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=1600&q=80",
         title: "Civil Services Academy (IAS & KAS)",
         subtitle: "Dedicated daily coaching, study resources, and mock interviews led by seasoned administrative officers."
       },
@@ -732,7 +733,7 @@ export const INITIAL_CMS_DATA = {
       id: "gal-4",
       category: "Sports",
       title: "Annual Sports Meet & Inter-Collegiate Tournaments",
-      image: "https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=800&q=80"
+      image: sportsMeetImg
     },
     {
       id: "gal-5",

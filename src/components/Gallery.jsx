@@ -54,7 +54,7 @@ export default function Gallery({ gallery = [] }) {
   }, [lightboxIndex, filteredGallery.length]);
 
   return (
-    <section id="gallery" className="bg-slate-50 min-h-screen scroll-mt-10">
+    <section id="gallery" className="bg-[#F7F9FC] min-h-screen scroll-mt-10">
       <SEO
         title="Campus Photo Gallery | Sri Vidya Chetana Degree College"
         description="View photos of our campus, smart classrooms, CBT computer lab, science laboratories, library, cultural events, and sports meets at Sri Vidya Chetana Degree College."
@@ -66,32 +66,29 @@ export default function Gallery({ gallery = [] }) {
       />
 
       {/* Hero Header */}
-      <div className="bg-[#0B192C] text-white border-b border-amber-400/20 py-14 sm:py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="bg-[#14213D] text-white border-b border-white/10 py-14 sm:py-20">
+        <div className="container-site">
           <div className="max-w-3xl mx-auto text-center space-y-4">
-            <span className="inline-block text-[#FBBF24] text-[11px] font-extrabold tracking-[0.2em] uppercase bg-amber-400/10 border border-amber-400/30 px-4 py-1.5 rounded-full">
-              EXPLORE OUR CAMPUS
+            <span className="inline-block text-[#13B8A6] text-xs font-mono font-medium uppercase tracking-wider bg-white/5 border border-white/15 px-3.5 py-1 rounded-full">
+              Explore Our Campus
             </span>
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight font-display">
-              Our Campus Gallery
-            </h1>
-            <p className="text-slate-200 text-sm sm:text-base leading-relaxed text-center max-w-2xl mx-auto">
+            <h1 className="fluid-h1 text-white">Our Campus Gallery</h1>
+            <p className="text-slate-300 text-sm sm:text-base leading-relaxed text-center max-w-2xl mx-auto">
               Highlights from our campus infrastructure, computer and CBT mock testing labs, library, cultural fests, and academic events.
             </p>
-            <div className="w-16 h-1 bg-[#FBBF24] mx-auto rounded-full" />
           </div>
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-10">
+      <div className="container-site py-10 sm:py-14 space-y-10">
         {/* Filter Bar */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-200 pb-6">
-          <p className="text-xs sm:text-sm font-semibold text-slate-600">
-            Showing <span className="font-extrabold text-[#1E3A8A]">{filteredGallery.length}</span>{" "}
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#E5EAF1] pb-6">
+          <p className="text-xs sm:text-sm font-medium text-[#475569]">
+            Showing <span className="font-bold text-[#14213D]">{filteredGallery.length}</span>{" "}
             {filteredGallery.length === 1 ? "photograph" : "photographs"}
           </p>
 
-          <div className="flex overflow-x-auto scrollbar-none items-center gap-1.5 bg-white p-1.5 rounded-xl border border-slate-200 shadow-xs max-w-full shrink-0">
+          <div className="flex overflow-x-auto scrollbar-none items-center gap-1.5 bg-[#FFFFFF] p-1.5 rounded-[12px] border border-[#E5EAF1] max-w-full shrink-0">
             {filters.map((filter) => (
               <button
                 type="button"
@@ -101,13 +98,13 @@ export default function Gallery({ gallery = [] }) {
                   setSelectedFilter(filter);
                   setLightboxIndex(null);
                 }}
-                className={`px-3.5 py-2 rounded-lg text-xs font-bold transition-colors cursor-pointer whitespace-nowrap shrink-0 min-h-[38px] ${
+                className={`px-3.5 py-2 rounded-[8px] text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 min-h-[38px] ${
                   selectedFilter === filter
-                    ? "bg-[#1E3A8A] text-[#FBBF24] shadow-xs"
-                    : "text-slate-600 hover:text-[#1E3A8A] hover:bg-slate-50"
+                    ? "bg-[#3157D5] text-white"
+                    : "text-[#475569] hover:text-[#14213D] hover:bg-[#F7F9FC]"
                 }`}
               >
-                {filter.toUpperCase()}
+                {filter}
               </button>
             ))}
           </div>
@@ -115,7 +112,7 @@ export default function Gallery({ gallery = [] }) {
 
         {/* Gallery Grid */}
         {filteredGallery.length > 0 ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
             {filteredGallery.map((item, index) => (
               <button
                 type="button"
@@ -124,7 +121,7 @@ export default function Gallery({ gallery = [] }) {
                 onClick={() => setLightboxIndex(index)}
                 className="academic-card overflow-hidden flex flex-col text-left group cursor-pointer"
               >
-                <div className="relative aspect-[4/3] w-full overflow-hidden bg-slate-200">
+                <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#F1F5F9]">
                   <img
                     src={item.image}
                     alt={item.title}
@@ -132,19 +129,19 @@ export default function Gallery({ gallery = [] }) {
                     referrerPolicy="no-referrer"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                   />
-                  <span className="absolute top-3.5 left-3.5 bg-[#0B192C]/90 text-[#FBBF24] text-[10px] font-bold tracking-wider uppercase px-3 py-1 rounded-lg border border-amber-400/30">
+                  <span className="absolute top-3.5 left-3.5 bg-[#14213D]/90 text-white text-[11px] font-mono font-medium px-3 py-1 rounded-[8px] border border-white/15">
                     {item.category}
                   </span>
-                  <div className="absolute inset-0 bg-[#0B192C]/35 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center">
-                    <span className="inline-flex items-center gap-1.5 bg-white text-[#1E3A8A] text-xs font-bold px-3.5 py-2 rounded-xl shadow-md">
-                      <Eye size={14} />
+                  <div className="absolute inset-0 bg-[#14213D]/35 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center">
+                    <span className="inline-flex items-center gap-1.5 bg-[#FFFFFF] text-[#14213D] text-xs font-semibold px-3.5 py-2 rounded-[10px] shadow-md">
+                      <Eye size={14} className="text-[#3157D5]" />
                       <span>Preview</span>
                     </span>
                   </div>
                 </div>
 
                 <div className="p-5 flex-grow flex items-center justify-between gap-3">
-                  <h2 className="text-sm sm:text-base font-bold text-[#1E3A8A] font-display leading-snug group-hover:text-amber-600 transition-colors">
+                  <h2 className="text-sm sm:text-base font-bold text-[#14213D] font-display leading-snug group-hover:text-[#3157D5] transition-colors">
                     {item.title}
                   </h2>
                 </div>
@@ -152,7 +149,7 @@ export default function Gallery({ gallery = [] }) {
             ))}
           </div>
         ) : (
-          <div className="academic-card p-12 text-center text-slate-600 text-sm">
+          <div className="academic-card p-12 text-center text-[#475569] text-sm">
             No photographs found in this category.
           </div>
         )}
@@ -160,7 +157,7 @@ export default function Gallery({ gallery = [] }) {
         {/* Lightbox Modal */}
         {lightboxIndex !== null && filteredGallery[lightboxIndex] && (
           <div
-            className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/95 p-4 select-none"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-[#14213D]/95 p-4 select-none"
             role="dialog"
             aria-modal="true"
             aria-label={filteredGallery[lightboxIndex].title}
@@ -195,17 +192,17 @@ export default function Gallery({ gallery = [] }) {
                 src={filteredGallery[lightboxIndex].image}
                 alt={filteredGallery[lightboxIndex].title}
                 referrerPolicy="no-referrer"
-                className="max-h-[65vh] w-auto max-w-full object-contain rounded-xl shadow-2xl border border-white/10"
+                className="max-h-[65vh] w-auto max-w-full object-contain rounded-[16px] shadow-2xl border border-white/15"
               />
 
               <div className="mt-4 text-center space-y-1">
-                <span className="text-[11px] tracking-widest font-bold text-[#FBBF24] uppercase block">
+                <span className="text-xs font-mono font-medium text-[#13B8A6] uppercase tracking-wider block">
                   {filteredGallery[lightboxIndex].category}
                 </span>
                 <h3 className="text-white text-base sm:text-lg font-bold font-display">
                   {filteredGallery[lightboxIndex].title}
                 </h3>
-                <p className="text-slate-400 text-xs font-mono">
+                <p className="text-slate-300 text-xs font-mono">
                   Image {lightboxIndex + 1} of {filteredGallery.length}
                 </p>
               </div>

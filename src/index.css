@@ -1,21 +1,59 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap');
 @import "tailwindcss";
 
-@theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-display: "Outfit", "Inter", sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+/* ============================================================================
+   DESIGN.md v2.0 — Centralized Design Tokens (Single Source of Truth)
+   ============================================================================ */
+:root {
+  /* Brand Colors */
+  --color-primary: #3157D5;
+  --color-primary-dark: #2546B8;
+  --color-secondary: #13B8A6;
+  --color-ink: #14213D;
 
-  /* Custom Color Tokens - Deep Academic Navy & Gold */
-  --color-navy-950: #0B192C;
-  --color-navy-900: #0F2942;
-  --color-navy-800: #1E3A8A;
-  --color-navy-700: #1E40AF;
-  --color-navy-600: #2563EB;
-  
-  --color-academic-gold: #F59E0B;
-  --color-academic-gold-light: #FCD34D;
-  --color-academic-gold-dark: #D97706;
+  /* Surfaces */
+  --color-background: #F7F9FC;
+  --color-surface: #FFFFFF;
+
+  /* Neutrals */
+  --color-text: #202B3C;
+  --color-text-secondary: #475569;
+  --color-muted: #68758A;
+  --color-divider: #CBD5E1;
+  --color-border: #E5EAF1;
+  --color-subtle: #F1F5F9;
+
+  /* Typography */
+  --font-display: "Manrope", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Radii */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 22px;
+
+  /* Elevation */
+  --shadow-card: 0 4px 20px rgba(20, 33, 61, 0.05);
+  --shadow-hover: 0 12px 32px rgba(20, 33, 61, 0.09);
+
+  /* Layout Containers */
+  --container-width: 1280px;
+  --container-standard: 1160px;
+  --container-narrow: 760px;
+}
+
+@theme {
+  --font-sans: var(--font-body);
+  --font-display: var(--font-display);
+  --font-mono: var(--font-mono);
+
+  --color-midnight: #14213D;
+  --color-cobalt: #3157D5;
+  --color-cobalt-dark: #2546B8;
+  --color-teal: #13B8A6;
+  --color-cloud: #F7F9FC;
 }
 
 /* Base Responsive & Typography Rules */
@@ -31,16 +69,16 @@ html {
 }
 
 body {
-  font-family: var(--font-sans);
-  background-color: #F8FAFC;
-  color: #0F172A;
+  font-family: var(--font-body);
+  background-color: var(--color-background);
+  color: var(--color-text);
   overflow-x: clip;
   width: 100%;
   min-height: 100vh;
   margin: 0;
   padding: 0;
+  font-size: 16px;
   line-height: 1.65;
-  letter-spacing: -0.01em;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -49,20 +87,179 @@ body.overflow-hidden {
   overflow: hidden;
 }
 
-/* Fluid Typography scaling for H1, H2, H3 */
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display);
+}
+
+/* Fluid Typography Scale (DESIGN.md Section 3) */
+.fluid-hero {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 4vw + 1rem, 4rem);
+  line-height: 1.1;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+
 .fluid-h1 {
-  font-size: clamp(1.75rem, 4vw + 1rem, 3.75rem);
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 3.2vw + 0.8rem, 3.25rem);
   line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: -0.02em;
 }
 
 .fluid-h2 {
-  font-size: clamp(1.35rem, 2.5vw + 0.8rem, 2.5rem);
-  line-height: 1.25;
+  font-family: var(--font-display);
+  font-size: clamp(1.875rem, 2vw + 0.7rem, 2.5rem);
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -0.015em;
 }
 
 .fluid-h3 {
-  font-size: clamp(1.1rem, 1.8vw + 0.5rem, 1.75rem);
-  line-height: 1.3;
+  font-family: var(--font-display);
+  font-size: clamp(1.4375rem, 1.2vw + 0.6rem, 1.75rem);
+  line-height: 1.28;
+  font-weight: 600;
+}
+
+.fluid-h4 {
+  font-family: var(--font-display);
+  font-size: clamp(1.1875rem, 0.8vw + 0.5rem, 1.3125rem);
+  line-height: 1.35;
+  font-weight: 600;
+}
+
+/* Container & Section Spacing Helpers (DESIGN.md Section 4) */
+.container-site {
+  width: 100%;
+  max-width: var(--container-width);
+  margin-inline: auto;
+  padding-inline: 20px;
+}
+
+.container-standard {
+  width: 100%;
+  max-width: var(--container-standard);
+  margin-inline: auto;
+  padding-inline: 20px;
+}
+
+.container-narrow {
+  width: 100%;
+  max-width: var(--container-narrow);
+  margin-inline: auto;
+  padding-inline: 20px;
+}
+
+.section-padding {
+  padding-block: 48px;
+}
+
+@media (min-width: 768px) {
+  .container-site,
+  .container-standard,
+  .container-narrow {
+    padding-inline: 28px;
+  }
+
+  .section-padding {
+    padding-block: 72px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .container-site,
+  .container-standard,
+  .container-narrow {
+    padding-inline: 40px;
+  }
+
+  .section-padding {
+    padding-block: 96px;
+  }
+}
+
+/* Shared Component Primitives (DESIGN.md Section 5) */
+.academic-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.2s ease;
+  width: 100%;
+}
+
+.academic-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
+  border-color: var(--color-divider);
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background-color: var(--color-primary);
+  color: #FFFFFF;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1;
+  padding: 13px 22px;
+  min-height: 44px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background-color 0.18s ease, transform 0.18s ease;
+}
+
+.btn-primary:hover {
+  background-color: var(--color-primary-dark);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background-color: var(--color-surface);
+  color: var(--color-primary);
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1;
+  padding: 13px 22px;
+  min-height: 44px;
+  border-radius: 10px;
+  border: 1px solid var(--color-primary);
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.btn-secondary:hover {
+  background-color: var(--color-subtle);
+}
+
+.form-input {
+  width: 100%;
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  padding: 11px 14px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(49, 87, 213, 0.14);
 }
 
 /* Touch Target sizing for mobile accessibility (>= 44px) */
@@ -74,22 +271,6 @@ body.overflow-hidden {
   justify-content: center;
 }
 
-/* Stanford / Oxford style Card Hover Elevate */
-.academic-card {
-  background-color: #FFFFFF;
-  border: 1px solid rgba(226, 232, 240, 0.95);
-  border-radius: 1.25rem;
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04), 0 6px 16px -4px rgba(15, 23, 42, 0.04);
-  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease;
-  width: 100%;
-}
-
-.academic-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 14px 28px -8px rgba(15, 41, 66, 0.08), 0 4px 10px -2px rgba(15, 41, 66, 0.04);
-  border-color: rgba(245, 158, 11, 0.4);
-}
-
 /* Responsive Table Wrapper */
 .responsive-table-container {
   width: 100%;
@@ -97,23 +278,23 @@ body.overflow-hidden {
   -webkit-overflow-scrolling: touch;
 }
 
-/* Custom scrollbar for an elegant feel */
+/* Custom scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #f1f5f9;
+  background: var(--color-subtle);
 }
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+  background: var(--color-divider);
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+  background: var(--color-muted);
 }
 
-/* Hide scrollbar for Chrome, Safari and Opera */
+/* Hide scrollbar for horizontal filter bars */
 .scrollbar-none::-webkit-scrollbar {
   display: none;
 }
@@ -122,9 +303,9 @@ body.overflow-hidden {
   scrollbar-width: none;
 }
 
-/* Focus styles for keyboard accessibility */
+/* Accessible Cobalt Focus Ring */
 :focus-visible {
-  outline: 2px solid #F59E0B;
+  outline: 2px solid var(--color-primary);
   outline-offset: 2px;
 }
 

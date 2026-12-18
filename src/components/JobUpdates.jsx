@@ -49,7 +49,7 @@ export default function JobUpdates({ newsAndAnnouncements }) {
   };
 
   return (
-    <div className="bg-slate-50 min-h-screen">
+    <div className="bg-[#F7F9FC] min-h-screen">
       <SEO
         title="Job Updates & Recruitment Notifications | Sri Vidya Chetana Degree College"
         description="Latest government and corporate job vacancy alerts for KPSC, UPSC, Banking (SBI/IBPS), Railways (RRB), Karnataka State Police (KSP), and corporate campus recruitment drives."
@@ -61,30 +61,29 @@ export default function JobUpdates({ newsAndAnnouncements }) {
       />
 
       {/* Hero Header */}
-      <section className="bg-[#0B192C] text-white border-b border-amber-400/20 py-14 sm:py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="bg-[#14213D] text-white border-b border-white/10 py-14 sm:py-20">
+        <div className="container-site">
           <div className="max-w-3xl mx-auto text-center space-y-4">
-            <span className="inline-block text-[#FBBF24] text-[11px] font-extrabold tracking-[0.2em] uppercase bg-amber-400/10 border border-amber-400/30 px-4 py-1.5 rounded-full">
-              CAREER &amp; RECRUITMENT DESK
+            <span className="inline-block text-[#13B8A6] text-xs font-mono font-medium uppercase tracking-wider bg-white/5 border border-white/15 px-3.5 py-1 rounded-full">
+              Career &amp; Recruitment Desk
             </span>
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight font-display">
+            <h1 className="fluid-h1 text-white">
               Job Updates &amp; Recruitment Notifications
             </h1>
-            <p className="text-slate-200 text-sm sm:text-base leading-relaxed text-center max-w-2xl mx-auto">
+            <p className="text-slate-300 text-sm sm:text-base leading-relaxed text-center max-w-2xl mx-auto">
               Latest alerts for KPSC, UPSC, Banking PO/Clerk, Railways, Karnataka State Police, and corporate campus drives.
             </p>
-            <div className="w-16 h-1 bg-[#FBBF24] mx-auto rounded-full" />
           </div>
         </div>
       </section>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-8">
+      <div className="container-site py-10 sm:py-14 space-y-8">
         {/* Search Bar */}
-        <div className="bg-white p-3.5 sm:p-4 rounded-2xl border border-slate-200 shadow-xs max-w-2xl mx-auto">
+        <div className="bg-[#FFFFFF] p-3.5 sm:p-4 rounded-[16px] border border-[#E5EAF1] shadow-[0_4px_20px_rgba(20,33,61,0.05)] max-w-2xl mx-auto">
           <div className="relative">
             <Search
               size={18}
-              className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none"
+              className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#68758A] pointer-events-none"
             />
             <input
               type="text"
@@ -94,7 +93,7 @@ export default function JobUpdates({ newsAndAnnouncements }) {
                 setSearchQuery(e.target.value);
                 setCurrentPage(1);
               }}
-              className="w-full pl-11 pr-10 py-3 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm text-slate-800 focus:outline-none focus:border-[#1E3A8A] focus:bg-white transition-colors"
+              className="form-input pl-10 pr-10"
               aria-label="Search job updates"
             />
             {searchQuery && (
@@ -104,7 +103,7 @@ export default function JobUpdates({ newsAndAnnouncements }) {
                   setSearchQuery("");
                   setCurrentPage(1);
                 }}
-                className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-700 cursor-pointer"
+                className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-[#68758A] hover:text-[#14213D] cursor-pointer"
                 aria-label="Clear search"
               >
                 <X size={16} />
@@ -115,63 +114,63 @@ export default function JobUpdates({ newsAndAnnouncements }) {
 
         {/* Job Updates Table Card */}
         <div className="academic-card overflow-hidden">
-          <div className="px-6 py-5 bg-[#0B192C] text-white flex flex-wrap items-center justify-between gap-3 border-b border-amber-400/20">
+          <div className="px-6 py-5 bg-[#14213D] text-white flex flex-wrap items-center justify-between gap-3 border-b border-white/10">
             <div className="flex items-center gap-3">
-              <Briefcase size={20} className="text-[#FBBF24] shrink-0" />
-              <h2 className="text-base sm:text-lg font-extrabold font-display">
+              <Briefcase size={20} className="text-[#13B8A6] shrink-0" />
+              <h2 className="text-base sm:text-lg font-bold font-display">
                 Latest Recruitment Notifications
               </h2>
             </div>
-            <span className="text-xs bg-amber-400/15 text-[#FBBF24] px-3 py-1 rounded-full font-bold border border-amber-400/30">
+            <span className="text-xs font-mono bg-white/10 text-slate-200 px-3 py-1 rounded-full font-medium border border-white/15">
               {filteredJobs.length} Active {filteredJobs.length === 1 ? "Post" : "Posts"}
             </span>
           </div>
 
           {paginatedJobs.length > 0 ? (
             <div className="responsive-table-container">
-              <table className="min-w-full divide-y divide-slate-200 text-left border-collapse">
-                <thead className="bg-slate-50">
+              <table className="min-w-full divide-y divide-[#E5EAF1] text-left border-collapse">
+                <thead className="bg-[#F7F9FC]">
                   <tr>
-                    <th scope="col" className="px-5 py-3.5 text-[11px] font-bold text-slate-500 uppercase tracking-wider">
+                    <th scope="col" className="px-5 py-3.5 text-[11px] font-mono font-medium text-[#68758A] uppercase tracking-wider">
                       Sl. No.
                     </th>
-                    <th scope="col" className="px-5 py-3.5 text-[11px] font-bold text-slate-500 uppercase tracking-wider">
+                    <th scope="col" className="px-5 py-3.5 text-[11px] font-mono font-medium text-[#68758A] uppercase tracking-wider">
                       Department
                     </th>
-                    <th scope="col" className="px-5 py-3.5 text-[11px] font-bold text-slate-500 uppercase tracking-wider">
+                    <th scope="col" className="px-5 py-3.5 text-[11px] font-mono font-medium text-[#68758A] uppercase tracking-wider">
                       Start Date
                     </th>
-                    <th scope="col" className="px-5 py-3.5 text-[11px] font-bold text-slate-500 uppercase tracking-wider">
+                    <th scope="col" className="px-5 py-3.5 text-[11px] font-mono font-medium text-[#68758A] uppercase tracking-wider">
                       End Date
                     </th>
-                    <th scope="col" className="px-5 py-3.5 text-[11px] font-bold text-slate-500 uppercase tracking-wider">
+                    <th scope="col" className="px-5 py-3.5 text-[11px] font-mono font-medium text-[#68758A] uppercase tracking-wider">
                       Description
                     </th>
-                    <th scope="col" className="px-5 py-3.5 text-[11px] font-bold text-slate-500 uppercase tracking-wider text-center">
+                    <th scope="col" className="px-5 py-3.5 text-[11px] font-mono font-medium text-[#68758A] uppercase tracking-wider text-center">
                       Link
                     </th>
                   </tr>
                 </thead>
-                <tbody className="bg-white divide-y divide-slate-100">
+                <tbody className="bg-[#FFFFFF] divide-y divide-[#E5EAF1]">
                   {paginatedJobs.map((job) => {
                     const dept = resolveDepartment(job.details);
                     return (
-                      <tr key={job.id} className="hover:bg-slate-50/80 transition-colors">
-                        <td className="px-5 py-4 whitespace-nowrap text-xs sm:text-sm font-bold text-slate-500">
+                      <tr key={job.id} className="hover:bg-[#F7F9FC] transition-colors">
+                        <td className="px-5 py-4 whitespace-nowrap text-xs sm:text-sm font-mono font-medium text-[#68758A]">
                           {job.slNo}
                         </td>
                         <td className="px-5 py-4 whitespace-nowrap">
-                          <span className="inline-block text-xs font-bold text-[#1E3A8A] bg-blue-50 border border-blue-200/80 px-2.5 py-1 rounded-lg">
+                          <span className="inline-block text-xs font-semibold text-[#3157D5] bg-[#F7F9FC] border border-[#E5EAF1] px-2.5 py-1 rounded-[8px]">
                             {dept}
                           </span>
                         </td>
-                        <td className="px-5 py-4 whitespace-nowrap text-xs sm:text-sm text-slate-700 font-semibold">
+                        <td className="px-5 py-4 whitespace-nowrap text-xs sm:text-sm text-[#475569] font-medium">
                           {job.startDate}
                         </td>
-                        <td className="px-5 py-4 whitespace-nowrap text-xs sm:text-sm text-emerald-700 font-bold">
+                        <td className="px-5 py-4 whitespace-nowrap text-xs sm:text-sm text-[#13B8A6] font-semibold">
                           {job.endDate}
                         </td>
-                        <td className="px-5 py-4 text-xs sm:text-sm font-semibold text-slate-800 leading-snug min-w-[260px]">
+                        <td className="px-5 py-4 text-xs sm:text-sm font-medium text-[#202B3C] leading-snug min-w-[260px]">
                           {job.details}
                         </td>
                         <td className="px-5 py-4 whitespace-nowrap text-center">
@@ -180,13 +179,13 @@ export default function JobUpdates({ newsAndAnnouncements }) {
                               href={job.link}
                               target="_blank"
                               rel="noreferrer"
-                              className="inline-flex items-center gap-1.5 text-xs font-bold text-white bg-[#1E3A8A] hover:bg-[#0B192C] px-4 py-2 rounded-xl transition-colors cursor-pointer"
+                              className="btn-primary text-xs py-2 px-4 min-h-[38px]"
                             >
                               <span>Apply</span>
                               <ExternalLink size={12} />
                             </a>
                           ) : (
-                            <span className="inline-block text-[11px] font-bold text-slate-500 bg-slate-100 border border-slate-200 px-3 py-1.5 rounded-lg">
+                            <span className="inline-block text-[11px] font-mono font-medium text-[#68758A] bg-[#F7F9FC] border border-[#E5EAF1] px-3 py-1.5 rounded-[8px]">
                               Notice Board
                             </span>
                           )}
@@ -199,7 +198,7 @@ export default function JobUpdates({ newsAndAnnouncements }) {
             </div>
           ) : (
             <div className="p-12 text-center space-y-3">
-              <p className="text-sm font-bold text-slate-700">
+              <p className="text-sm font-semibold text-[#14213D]">
                 No recruitment notifications match your search.
               </p>
               {searchQuery && (
@@ -209,7 +208,7 @@ export default function JobUpdates({ newsAndAnnouncements }) {
                     setSearchQuery("");
                     setCurrentPage(1);
                   }}
-                  className="text-xs font-bold text-[#1E3A8A] hover:text-amber-600 underline cursor-pointer"
+                  className="text-xs font-semibold text-[#3157D5] hover:text-[#2546B8] underline cursor-pointer"
                 >
                   Clear search filter
                 </button>
@@ -219,7 +218,7 @@ export default function JobUpdates({ newsAndAnnouncements }) {
 
           {/* Pagination Footer */}
           {totalPages > 1 && (
-            <div className="p-4 bg-slate-50 border-t border-slate-200/80 flex items-center justify-between text-xs text-slate-600">
+            <div className="p-4 bg-[#F7F9FC] border-t border-[#E5EAF1] flex items-center justify-between text-xs text-[#475569]">
               <span>
                 Showing Page {currentPage} of {totalPages}
               </span>
@@ -228,7 +227,7 @@ export default function JobUpdates({ newsAndAnnouncements }) {
                   type="button"
                   disabled={currentPage === 1}
                   onClick={() => setCurrentPage((prev) => Math.max(prev - 1, 1))}
-                  className="p-2 min-w-[38px] min-h-[38px] flex items-center justify-center rounded-lg border border-slate-200 bg-white hover:bg-slate-100 disabled:opacity-40 cursor-pointer"
+                  className="p-2 min-w-[38px] min-h-[38px] flex items-center justify-center rounded-[8px] border border-[#E5EAF1] bg-[#FFFFFF] hover:bg-[#F1F5F9] disabled:opacity-40 cursor-pointer"
                   aria-label="Previous page"
                 >
                   <ChevronLeft size={16} />
@@ -239,7 +238,7 @@ export default function JobUpdates({ newsAndAnnouncements }) {
                   onClick={() =>
                     setCurrentPage((prev) => Math.min(prev + 1, totalPages))
                   }
-                  className="p-2 min-w-[38px] min-h-[38px] flex items-center justify-center rounded-lg border border-slate-200 bg-white hover:bg-slate-100 disabled:opacity-40 cursor-pointer"
+                  className="p-2 min-w-[38px] min-h-[38px] flex items-center justify-center rounded-[8px] border border-[#E5EAF1] bg-[#FFFFFF] hover:bg-[#F1F5F9] disabled:opacity-40 cursor-pointer"
                   aria-label="Next page"
                 >
                   <ChevronRight size={16} />
@@ -250,16 +249,16 @@ export default function JobUpdates({ newsAndAnnouncements }) {
         </div>
 
         {/* Corporate & Placement Assistance Banner */}
-        <div className="bg-[#0B192C] text-white rounded-2xl p-7 sm:p-10 border border-amber-400/25 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div className="bg-[#14213D] text-white rounded-[22px] p-7 sm:p-10 border border-white/10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div className="space-y-2 max-w-2xl">
-            <h2 className="text-xl sm:text-2xl font-extrabold text-[#FBBF24] font-display">
+            <h2 className="fluid-h3 text-white">
               Campus Placement &amp; Articleship Guidance Cell
             </h2>
             <p className="text-slate-300 text-xs sm:text-sm leading-relaxed text-left">
               Our placement desk coordinates directly with top-tier accounting firms, corporate recruiters, and administrative exam training circles for student recruitment.
             </p>
           </div>
-          <div className="inline-flex items-center gap-2 bg-amber-400/15 border border-amber-400/30 text-[#FBBF24] px-5 py-3 rounded-xl text-xs font-bold shrink-0">
+          <div className="inline-flex items-center gap-2 bg-white/10 border border-white/15 text-[#13B8A6] px-5 py-3 rounded-[10px] text-xs font-semibold shrink-0">
             <CheckCircle2 size={17} />
             <span>Dedicated Placement Assistance</span>
           </div>

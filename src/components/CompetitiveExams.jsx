@@ -138,7 +138,7 @@ export default function CompetitiveExams() {
       : examStreams.filter((s) => s.id === activeCategory);
 
   return (
-    <div className="bg-slate-50 min-h-screen">
+    <div className="bg-[#F7F9FC] min-h-screen">
       <SEO
         title="Competitive Examination Coaching (UPSC, KPSC, Banking, SSC, Railways, CA) | Sri Vidya Chetana"
         description="Integrated coaching academy at Sri Vidya Chetana Degree College for UPSC IAS/IPS, KPSC KAS, Banking PO/Clerk, SSC CGL/CHSL, RRB Railways, and CA Foundation alongside degree studies."
@@ -149,46 +149,39 @@ export default function CompetitiveExams() {
         ]}
       />
 
-      {/* ===================================================================== */}
-      {/* 1. HERO HEADER                                                        */}
-      {/* ===================================================================== */}
-      <section className="bg-[#0B192C] text-white border-b border-amber-400/20 py-14 sm:py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      {/* Hero Header */}
+      <section className="bg-[#14213D] text-white border-b border-white/10 py-14 sm:py-20">
+        <div className="container-site">
           <div className="max-w-3xl mx-auto text-center space-y-4">
-            <span className="inline-block text-[#FBBF24] text-[11px] font-extrabold tracking-[0.2em] uppercase bg-amber-400/10 border border-amber-400/30 px-4 py-1.5 rounded-full">
-              CAREER INTEGRATION ACADEMY
+            <span className="inline-block text-[#13B8A6] text-xs font-mono font-medium uppercase tracking-wider bg-white/5 border border-white/15 px-3.5 py-1 rounded-full">
+              Career Integration Academy
             </span>
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight font-display">
-              Competitive Examination Coaching
-            </h1>
-            <p className="text-slate-200 text-sm sm:text-base leading-relaxed text-center max-w-2xl mx-auto">
+            <h1 className="fluid-h1 text-white">Competitive Examination Coaching</h1>
+            <p className="text-slate-300 text-sm sm:text-base leading-relaxed text-center max-w-2xl mx-auto">
               At Sri Vidya Chetana Degree College, university undergraduate education is integrated with result-oriented competitive examination coaching, empowering students to graduate with both a degree and career readiness.
             </p>
-            <div className="w-16 h-1 bg-[#FBBF24] mx-auto rounded-full" />
           </div>
         </div>
       </section>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-12">
-        {/* ===================================================================== */}
-        {/* 2. CATEGORY FILTERS                                                   */}
-        {/* ===================================================================== */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-200 pb-6">
-          <p className="text-xs sm:text-sm font-semibold text-slate-600">
-            Showing <span className="font-extrabold text-[#1E3A8A]">{filteredStreams.length}</span>{" "}
+      <div className="container-site py-10 sm:py-14 space-y-12">
+        {/* Category Filters */}
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#E5EAF1] pb-6">
+          <p className="text-xs sm:text-sm font-medium text-[#475569]">
+            Showing <span className="font-bold text-[#14213D]">{filteredStreams.length}</span>{" "}
             {filteredStreams.length === 1 ? "coaching stream" : "coaching streams"}
           </p>
 
-          <div className="flex overflow-x-auto scrollbar-none items-center gap-1.5 bg-white p-1.5 rounded-xl border border-slate-200 shadow-xs max-w-full shrink-0">
+          <div className="flex overflow-x-auto scrollbar-none items-center gap-1.5 bg-[#FFFFFF] p-1.5 rounded-[12px] border border-[#E5EAF1] max-w-full shrink-0">
             {categories.map((cat) => (
               <button
                 type="button"
                 key={cat.id}
                 onClick={() => setActiveCategory(cat.id)}
-                className={`px-3.5 py-2 rounded-lg text-xs font-bold transition-colors whitespace-nowrap shrink-0 cursor-pointer min-h-[38px] ${
+                className={`px-3.5 py-2 rounded-[8px] text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer min-h-[38px] ${
                   activeCategory === cat.id
-                    ? "bg-[#1E3A8A] text-[#FBBF24] shadow-xs"
-                    : "text-slate-600 hover:text-[#1E3A8A] hover:bg-slate-50"
+                    ? "bg-[#3157D5] text-white"
+                    : "text-[#475569] hover:text-[#14213D] hover:bg-[#F7F9FC]"
                 }`}
               >
                 {cat.name}
@@ -197,51 +190,49 @@ export default function CompetitiveExams() {
           </div>
         </div>
 
-        {/* ===================================================================== */}
-        {/* 3. COACHING STREAMS GRID                                              */}
-        {/* ===================================================================== */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+        {/* Coaching Streams Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
           {filteredStreams.map((stream) => {
             const IconComp = stream.icon;
             return (
               <article
                 key={stream.id}
-                className="academic-card flex flex-col justify-between overflow-hidden group"
+                className="academic-card flex flex-col justify-between overflow-hidden"
               >
                 <div className="p-6 sm:p-7 space-y-5">
                   <div className="flex items-start justify-between gap-4">
-                    <div className="w-11 h-11 rounded-xl bg-amber-50 text-[#1E3A8A] border border-amber-200/80 flex items-center justify-center shrink-0">
-                      <IconComp size={22} />
+                    <div className="w-11 h-11 rounded-[10px] bg-[#F7F9FC] text-[#3157D5] border border-[#E5EAF1] flex items-center justify-center shrink-0">
+                      <IconComp size={20} />
                     </div>
-                    <span className="text-[10px] uppercase font-bold tracking-wider px-3 py-1 bg-amber-50 text-[#1E3A8A] border border-amber-200 rounded-full">
+                    <span className="text-[11px] font-mono font-medium px-3 py-1 bg-[#F7F9FC] text-[#3157D5] border border-[#E5EAF1] rounded-full">
                       {stream.badge}
                     </span>
                   </div>
 
                   <div className="space-y-1.5">
-                    <h2 className="text-lg sm:text-xl font-extrabold text-[#1E3A8A] font-display leading-snug">
+                    <h2 className="text-lg sm:text-xl font-bold text-[#14213D] font-display leading-snug">
                       {stream.title}
                     </h2>
-                    <p className="text-xs font-bold text-amber-700 text-left">
+                    <p className="text-xs font-semibold text-[#13B8A6] text-left">
                       {stream.subTitle}
                     </p>
-                    <p className="text-xs sm:text-sm text-slate-600 pt-1 leading-relaxed text-left">
+                    <p className="text-xs sm:text-sm text-[#475569] pt-1 leading-relaxed text-left">
                       {stream.description}
                     </p>
                   </div>
 
                   {/* Key Highlights */}
-                  <div className="space-y-2.5 border-t border-slate-100 pt-4">
-                    <p className="text-[11px] font-extrabold text-slate-800 uppercase tracking-wider text-left">
+                  <div className="space-y-2.5 border-t border-[#E5EAF1] pt-4">
+                    <p className="text-[11px] font-mono font-medium text-[#68758A] uppercase tracking-wider text-left">
                       Key Highlights
                     </p>
                     <ul className="space-y-2">
                       {stream.features.map((feat, idx) => (
                         <li
                           key={idx}
-                          className="flex items-start gap-2 text-xs text-slate-600 leading-snug"
+                          className="flex items-start gap-2 text-xs text-[#475569] leading-snug"
                         >
-                          <CheckCircle size={15} className="text-emerald-600 shrink-0 mt-0.5" />
+                          <CheckCircle size={15} className="text-[#13B8A6] shrink-0 mt-0.5" />
                           <span className="text-left">{feat}</span>
                         </li>
                       ))}
@@ -249,23 +240,20 @@ export default function CompetitiveExams() {
                   </div>
 
                   {/* Duration & Target Exams */}
-                  <div className="bg-slate-50 p-3.5 rounded-xl border border-slate-200/70 space-y-1.5">
-                    <div className="flex items-center gap-1.5 text-xs font-bold text-[#1E3A8A]">
-                      <Clock size={14} className="text-[#F59E0B] shrink-0" />
+                  <div className="bg-[#F7F9FC] p-3.5 rounded-[12px] border border-[#E5EAF1] space-y-1.5">
+                    <div className="flex items-center gap-1.5 text-xs font-semibold text-[#14213D]">
+                      <Clock size={14} className="text-[#3157D5] shrink-0" />
                       <span>Duration: {stream.duration}</span>
                     </div>
-                    <p className="text-[11px] text-slate-600 text-left leading-snug">
-                      <span className="font-bold text-slate-800">Target Exams: </span>
+                    <p className="text-[11px] text-[#475569] text-left leading-snug">
+                      <span className="font-semibold text-[#202B3C]">Target Exams: </span>
                       {stream.targetExams.join(", ")}
                     </p>
                   </div>
                 </div>
 
                 <div className="p-6 pt-0">
-                  <Link
-                    to="/admissions"
-                    className="w-full bg-[#1E3A8A] hover:bg-[#0B192C] text-[#FBBF24] font-bold py-3 rounded-xl flex items-center justify-center gap-2 transition-colors text-xs min-h-[44px]"
-                  >
+                  <Link to="/admissions" className="btn-primary w-full text-xs">
                     <span>Enroll for Coaching</span>
                     <ArrowRight size={15} />
                   </Link>
@@ -275,18 +263,13 @@ export default function CompetitiveExams() {
           })}
         </div>
 
-        {/* ===================================================================== */}
-        {/* 4. ABYASA & GURUKUL SANKALPA SPOTLIGHT                                */}
-        {/* ===================================================================== */}
+        {/* Abyasa & Gurukul Sankalpa Spotlight */}
         <section aria-labelledby="special-batches-heading" className="space-y-6">
           <div className="space-y-2">
-            <span className="inline-block text-[#1E3A8A] text-[11px] font-extrabold tracking-[0.18em] uppercase bg-amber-50 border border-amber-300/80 px-3.5 py-1 rounded-full">
-              DEDICATED FOUNDATION BATCHES
+            <span className="inline-block text-[#3157D5] text-xs font-mono font-medium uppercase tracking-wider bg-[#FFFFFF] border border-[#E5EAF1] px-3.5 py-1 rounded-full">
+              Dedicated Foundation Batches
             </span>
-            <h2
-              id="special-batches-heading"
-              className="text-2xl sm:text-3xl font-extrabold text-[#1E3A8A] font-display"
-            >
+            <h2 id="special-batches-heading" className="fluid-h2 text-[#14213D]">
               Abyasa &amp; Gurukul Sankalpa Programmes
             </h2>
           </div>
@@ -294,22 +277,20 @@ export default function CompetitiveExams() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="academic-card p-6 sm:p-8 flex flex-col justify-between space-y-5">
               <div className="space-y-3">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-amber-700 bg-amber-50 border border-amber-200 px-3 py-1 rounded-full">
-                    <BookOpen size={13} />
-                    <span>1-Year Foundation</span>
-                  </span>
-                </div>
-                <h3 className="text-xl font-extrabold text-[#1E3A8A] font-display">
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-mono font-medium uppercase tracking-wider text-[#3157D5] bg-[#F7F9FC] border border-[#E5EAF1] px-3 py-1 rounded-full">
+                  <BookOpen size={13} />
+                  <span>1-Year Foundation</span>
+                </span>
+                <h3 className="text-xl font-bold text-[#14213D] font-display">
                   Abyasa 1-Year NCERT Batch
                 </h3>
-                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed text-left">
+                <p className="text-xs sm:text-sm text-[#475569] leading-relaxed text-left">
                   Abyasa 1-Year NCERT Class 6th–12th baseline coaching designed to build strong conceptual fundamentals for UPSC, KPSC, Banking, and SSC competitive examinations.
                 </p>
               </div>
               <Link
                 to="/courses/abyasa-ncert"
-                className="inline-flex items-center gap-2 text-xs font-bold text-[#1E3A8A] hover:text-amber-600 transition-colors"
+                className="inline-flex items-center gap-2 text-xs font-semibold text-[#3157D5] hover:text-[#2546B8] transition-colors"
               >
                 <span>View Abyasa Batch Details</span>
                 <ArrowRight size={14} />
@@ -318,22 +299,20 @@ export default function CompetitiveExams() {
 
             <div className="academic-card p-6 sm:p-8 flex flex-col justify-between space-y-5">
               <div className="space-y-3">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#1E3A8A] bg-blue-50 border border-blue-200 px-3 py-1 rounded-full">
-                    <Layers size={13} />
-                    <span>3-Year Integrated</span>
-                  </span>
-                </div>
-                <h3 className="text-xl font-extrabold text-[#1E3A8A] font-display">
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-mono font-medium uppercase tracking-wider text-[#13B8A6] bg-[#F7F9FC] border border-[#E5EAF1] px-3 py-1 rounded-full">
+                  <Layers size={13} />
+                  <span>3-Year Integrated</span>
+                </span>
+                <h3 className="text-xl font-bold text-[#14213D] font-display">
                   Gurukul Sankalpa 3-Year Batch
                 </h3>
-                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed text-left">
+                <p className="text-xs sm:text-sm text-[#475569] leading-relaxed text-left">
                   Gurukul Sankalpa 3-Year complete Civil Services roadmap integrating undergraduate degree education with structured competitive preparation and career skills under the Trishul Learning Model.
                 </p>
               </div>
               <Link
                 to="/courses/gurukul-sankalpa"
-                className="inline-flex items-center gap-2 text-xs font-bold text-[#1E3A8A] hover:text-amber-600 transition-colors"
+                className="inline-flex items-center gap-2 text-xs font-semibold text-[#3157D5] hover:text-[#2546B8] transition-colors"
               >
                 <span>View Gurukul Sankalpa Details</span>
                 <ArrowRight size={14} />
@@ -342,15 +321,13 @@ export default function CompetitiveExams() {
           </div>
         </section>
 
-        {/* ===================================================================== */}
-        {/* 5. TRISHUL LEARNING MODEL CTA BANNER                                  */}
-        {/* ===================================================================== */}
-        <div className="bg-[#0B192C] text-white rounded-2xl p-7 sm:p-10 lg:p-12 border border-amber-400/25 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        {/* TRISHUL Learning Model CTA Banner */}
+        <div className="bg-[#14213D] text-white rounded-[22px] p-7 sm:p-10 lg:p-12 border border-white/10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div className="space-y-3 max-w-2xl">
-            <span className="inline-block bg-amber-400/15 text-[#FBBF24] border border-amber-400/30 px-3.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider">
+            <span className="inline-block bg-white/5 text-[#13B8A6] border border-white/15 px-3.5 py-1 rounded-full text-xs font-mono font-medium uppercase tracking-wider">
               TRISHUL Learning Model
             </span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-white font-display">
+            <h2 className="fluid-h3 text-white">
               University Degree + Competitive Exam Prep + Employability Skills
             </h2>
             <p className="text-slate-300 text-xs sm:text-sm leading-relaxed text-left">
@@ -360,14 +337,11 @@ export default function CompetitiveExams() {
           <div className="flex flex-col sm:flex-row gap-3 w-full md:w-auto shrink-0">
             <Link
               to="/courses"
-              className="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white border border-white/20 font-bold px-5 py-3.5 rounded-xl transition-colors text-xs sm:text-sm min-h-[44px]"
+              className="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/15 text-white border border-white/20 font-semibold px-5 py-3 rounded-[10px] transition-colors text-xs sm:text-sm min-h-[44px]"
             >
               <span>Explore Courses</span>
             </Link>
-            <Link
-              to="/admissions"
-              className="inline-flex items-center justify-center gap-2 bg-[#F59E0B] hover:bg-[#FBBF24] text-[#0B192C] font-extrabold px-6 py-3.5 rounded-xl transition-colors text-xs sm:text-sm min-h-[44px]"
-            >
+            <Link to="/admissions" className="btn-primary w-full sm:w-auto">
               <span>Apply Now for Integrated Batch</span>
               <ArrowRight size={16} />
             </Link>

@@ -18,11 +18,12 @@ import {
   Building2,
   HeartHandshake
 } from "lucide-react";
-import { motion, AnimatePresence } from "motion/react";
+import { motion, AnimatePresence, useReducedMotion } from "motion/react";
 
 export default function Hero({ branding, admissions, courses }) {
   const navigate = useNavigate();
   const [currentSlide, setCurrentSlide] = useState(0);
+  const reducedMotion = useReducedMotion();
 
   const collegeImages = [
     {
@@ -32,7 +33,7 @@ export default function Hero({ branding, admissions, courses }) {
     },
     {
       id: "bg-2",
-      url: "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1600&q=80",
+      url: "https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=1600&q=80",
       title: "Academic Excellence & Library Wing"
     },
     {
@@ -89,35 +90,30 @@ export default function Hero({ branding, admissions, courses }) {
     {
       slug: "ba",
       badge: "Undergraduate Degree",
-      badgeClass: "bg-blue-50 text-[#1E3A8A] border-blue-200",
       title: "Bachelor of Arts (B.A.)",
       specializations: "Economics • Political Science • Journalism & Mass Communication"
     },
     {
       slug: "bcom",
       badge: "Commerce & Finance",
-      badgeClass: "bg-amber-50 text-amber-900 border-amber-200",
       title: "Bachelor of Commerce (B.Com.)",
       specializations: "Accounting • Finance • Taxation • Business Studies"
     },
     {
       slug: "bsc",
       badge: "Science Stream",
-      badgeClass: "bg-emerald-50 text-emerald-900 border-emerald-200",
       title: "Bachelor of Science (B.Sc.)",
       specializations: "Physics • Mathematics • Computer Science"
     },
     {
       slug: "bba",
       badge: "Business & Leadership",
-      badgeClass: "bg-purple-50 text-purple-900 border-purple-200",
       title: "Bachelor of Business Administration (BBA)",
       specializations: "Business Management • Marketing • Entrepreneurship"
     },
     {
       slug: "bca",
       badge: "Computer Technology",
-      badgeClass: "bg-indigo-50 text-indigo-900 border-indigo-200",
       title: "Bachelor of Computer Applications (BCA)",
       specializations: "Programming • Artificial Intelligence • Data Science"
     }
@@ -178,239 +174,219 @@ export default function Hero({ branding, admissions, courses }) {
   };
 
   return (
-    <div id="home" className="w-full bg-slate-50">
+    <div id="home" className="w-full bg-[#F7F9FC]">
       {/* ========================================================================= */}
-      {/* 1. HERO BANNER                                                           */}
+      {/* 1. EDITORIAL SPLIT HERO SECTION                                           */}
       {/* ========================================================================= */}
-      <section id="hero-welcome-parent" className="w-full relative">
-        <div className="relative overflow-hidden bg-[#0B192C] text-white py-16 sm:py-24 lg:py-28 min-h-[540px] sm:min-h-[600px] flex items-center">
-          {/* Background Image Carousel */}
-          <AnimatePresence mode="wait">
+      <section
+        id="hero-welcome-parent"
+        className="bg-[#FFFFFF] border-b border-[#E5EAF1] py-12 sm:py-16 lg:py-24"
+      >
+        <div className="container-site">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            {/* Left Editorial Column */}
             <motion.div
-              key={currentSlide}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.7, ease: "easeInOut" }}
-              className="absolute inset-0 w-full h-full"
+              initial={reducedMotion ? false : { opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, ease: "easeOut" }}
+              className="lg:col-span-7 space-y-6 text-left"
             >
-              <img
-                src={collegeImages[currentSlide].url}
-                alt={collegeImages[currentSlide].title}
-                referrerPolicy="no-referrer"
-                className="w-full h-full object-cover object-center"
-              />
-              {/* Academic Navy Overlay for Strong Contrast */}
-              <div className="absolute inset-0 bg-gradient-to-b from-[#0B192C]/85 via-[#1E3A8A]/70 to-[#0B192C]/90" />
-            </motion.div>
-          </AnimatePresence>
+              {/* Institutional Eyebrow */}
+              <div className="inline-flex items-center px-3.5 py-1.5 rounded-full bg-[#F7F9FC] border border-[#E5EAF1] text-[#3157D5] text-xs font-mono font-medium">
+                Shape Your Future with Purpose. Lead with Excellence.
+              </div>
 
-          {/* Content Container */}
-          <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 z-10 text-center w-full">
-            <div className="max-w-4xl mx-auto space-y-6">
-              {/* Top Tagline */}
-              <motion.div
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4 }}
-                className="inline-flex items-center bg-[#0B192C]/70 border border-amber-400/40 px-4 py-1.5 rounded-full text-amber-300 text-xs sm:text-sm font-bold shadow-sm"
-              >
-                <span>Shape Your Future with Purpose. Lead with Excellence.</span>
-              </motion.div>
-
-              {/* Main Title */}
-              <motion.h1
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.45, delay: 0.05 }}
-                className="text-3xl min-[380px]:text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white font-display leading-[1.12]"
-              >
+              {/* Large Manrope Headline */}
+              <h1 className="fluid-hero text-[#14213D]">
                 Welcome to Sri Vidya Chetana Degree College
-              </motion.h1>
+              </h1>
 
-              {/* Description */}
-              <motion.p
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.45, delay: 0.1 }}
-                className="text-slate-100/95 text-sm sm:text-base lg:text-lg leading-relaxed font-normal max-w-3xl mx-auto text-center"
-              >
+              {/* Supporting Paragraph */}
+              <p className="text-[#475569] text-base sm:text-lg leading-relaxed max-w-2xl text-left">
                 At Sri Vidya Chetana Degree College, education goes beyond earning a degree. We empower students with academic excellence, competitive examination preparation, and career-oriented skill development through our unique Trishul Model, helping them excel in higher education, government services, and the corporate world.
-              </motion.p>
+              </p>
 
-              {/* Admissions Open Announcement Badge */}
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ duration: 0.4, delay: 0.15 }}
-                className="pt-1"
-              >
-                <span className="inline-flex items-center gap-2 bg-[#FBBF24] text-[#0B192C] px-5 py-2 rounded-full font-extrabold text-xs sm:text-sm uppercase tracking-wider shadow-md border border-amber-300">
-                  <GraduationCap size={16} className="shrink-0" />
+              {/* Admissions Open Tag */}
+              <div>
+                <span className="inline-flex items-center gap-2 px-4 py-2 rounded-[10px] bg-[#13B8A6]/10 border border-[#13B8A6]/30 text-[#14213D] text-xs sm:text-sm font-semibold">
+                  <GraduationCap size={16} className="text-[#13B8A6] shrink-0" />
                   <span>Admissions Open for Academic Year 2026–27</span>
                 </span>
-              </motion.div>
+              </div>
 
-              {/* Action Buttons */}
-              <motion.div
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.45, delay: 0.2 }}
-                className="flex flex-col sm:flex-row gap-3.5 justify-center items-center pt-2"
-              >
-                <button
-                  type="button"
-                  id="hero-explore-courses-btn"
-                  onClick={() => navigate("/courses")}
-                  className="bg-white hover:bg-slate-100 text-[#1E3A8A] font-extrabold text-sm px-7 py-3.5 min-h-[46px] rounded-xl shadow-md transition-colors duration-200 cursor-pointer w-full sm:w-auto inline-flex items-center justify-center gap-2"
-                >
-                  <span>Explore Courses</span>
-                  <ArrowRight size={16} />
-                </button>
-
+              {/* Primary & Secondary CTAs */}
+              <div className="flex flex-col sm:flex-row gap-3.5 pt-1">
                 <button
                   type="button"
                   id="hero-apply-now-btn"
                   onClick={() => navigate("/admissions")}
-                  className="bg-[#F59E0B] hover:bg-[#FBBF24] text-[#0B192C] font-extrabold text-sm px-7 py-3.5 min-h-[46px] rounded-xl shadow-md transition-colors duration-200 cursor-pointer w-full sm:w-auto inline-flex items-center justify-center gap-2 border border-amber-300"
+                  className="btn-primary w-full sm:w-auto"
                 >
                   <span>Apply Now</span>
                   <ArrowRight size={16} />
                 </button>
-              </motion.div>
-            </div>
-          </div>
 
-          {/* Carousel Arrow Controls */}
-          <button
-            type="button"
-            onClick={handlePrev}
-            className="absolute left-4 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-[#0B192C]/70 hover:bg-[#0B192C] text-amber-300 border border-white/20 transition-colors z-20 cursor-pointer hidden md:flex items-center justify-center"
-            aria-label="Previous Background Image"
-          >
-            <ChevronLeft size={20} />
-          </button>
-          <button
-            type="button"
-            onClick={handleNext}
-            className="absolute right-4 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-[#0B192C]/70 hover:bg-[#0B192C] text-amber-300 border border-white/20 transition-colors z-20 cursor-pointer hidden md:flex items-center justify-center"
-            aria-label="Next Background Image"
-          >
-            <ChevronRight size={20} />
-          </button>
-
-          {/* Carousel Dot Indicators */}
-          <div className="absolute bottom-5 left-1/2 -translate-x-1/2 flex items-center gap-1.5 z-20">
-            {collegeImages.map((img, index) => (
-              <button
-                type="button"
-                key={img.id}
-                onClick={() => setCurrentSlide(index)}
-                className="p-2 cursor-pointer flex items-center justify-center"
-                aria-label={`Switch to slide ${index + 1}`}
-              >
-                <span
-                  className={`block h-2 rounded-full transition-all duration-300 ${
-                    currentSlide === index ? "bg-[#FBBF24] w-7" : "bg-white/45 hover:bg-white/75 w-2"
-                  }`}
-                />
-              </button>
-            ))}
-          </div>
-        </div>
-
-        {/* ========================================================================= */}
-        {/* 2. WELCOME TO SRI VIDYA CHETANA DEGREE COLLEGE                            */}
-        {/* ========================================================================= */}
-        <div className="py-14 sm:py-20 bg-slate-50 border-t border-slate-200/80">
-          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="bg-white border border-slate-200/90 shadow-sm p-6 sm:p-10 lg:p-12 rounded-2xl space-y-8">
-              {/* Header */}
-              <div className="space-y-3 text-center max-w-3xl mx-auto">
-                <span className="inline-block text-[#1E3A8A] text-[11px] font-extrabold tracking-[0.18em] uppercase bg-amber-50 border border-amber-300/80 px-4 py-1.5 rounded-full">
-                  INSTITUTIONAL OVERVIEW
-                </span>
-                <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#1E3A8A] tracking-tight font-display">
-                  Welcome to Sri Vidya Chetana Degree College
-                </h2>
-                <p className="text-amber-700 text-sm sm:text-base font-bold tracking-wide text-center">
-                  Empowering Students. Inspiring Excellence. Building Futures.
-                </p>
-                <div className="w-16 h-1 bg-gradient-to-r from-[#1E3A8A] to-[#F59E0B] mx-auto rounded-full" />
-              </div>
-
-              {/* Content */}
-              <div className="space-y-5 text-slate-600 text-sm sm:text-base leading-relaxed text-left">
-                <p>
-                  Established in 2026, Sri Vidya Chetana Degree College is a premier institution committed to delivering quality higher education with a strong focus on academic excellence, career readiness, and holistic student development. Managed by the Sri Vidya Chetana Educational &amp; Charitable Trust (R.) and affiliated with Bengaluru North University, the college offers undergraduate programmes in B.A., B.Com., B.Sc., BBA, and BCA.
-                </p>
-
-                <p>
-                  At Sri Vidya Chetana Degree College, education goes beyond the classroom. Through our unique Trishul Model, we integrate Academic Excellence, Competitive Examination Preparation, and Industry Skill Development, enabling students to pursue their university degree while preparing for careers in government services, higher education, entrepreneurship, and the corporate sector.
-                </p>
-
-                <p>
-                  With experienced faculty, personalized mentoring, modern teaching methodologies, and a student-centric learning environment, we nurture confident, competent, and socially responsible graduates who are prepared to lead and contribute meaningfully to society.
-                </p>
-              </div>
-
-              {/* Slogan Callout */}
-              <div className="py-5 px-4 bg-slate-50 rounded-xl border border-slate-200/80 flex items-center justify-center">
-                <h3 className="text-base sm:text-xl md:text-2xl font-extrabold text-[#1E3A8A] tracking-tight text-center font-display">
-                  “One Degree. Three Advantages. Unlimited Opportunities.”
-                </h3>
-              </div>
-
-              {/* Read More Link */}
-              <div className="flex justify-center pt-1">
-                <Link
-                  to="/about"
-                  className="inline-flex items-center gap-2 bg-[#1E3A8A] hover:bg-[#0B192C] text-white font-bold text-sm px-7 py-3.5 rounded-xl shadow-sm transition-colors duration-200 cursor-pointer"
+                <button
+                  type="button"
+                  id="hero-explore-courses-btn"
+                  onClick={() => navigate("/courses")}
+                  className="btn-secondary w-full sm:w-auto"
                 >
-                  <span>Read More About Us</span>
-                  <ArrowRight size={16} className="text-[#FBBF24]" />
-                </Link>
+                  <span>Explore Courses</span>
+                  <ArrowRight size={16} />
+                </button>
+              </div>
+            </motion.div>
+
+            {/* Right Framed Campus Visual */}
+            <div className="lg:col-span-5">
+              <div className="relative rounded-[22px] overflow-hidden border border-[#E5EAF1] bg-[#F7F9FC] shadow-[0_12px_32px_rgba(20,33,61,0.08)]">
+                <div className="relative aspect-[4/3] w-full overflow-hidden">
+                  <AnimatePresence mode="wait">
+                    <motion.img
+                      key={currentSlide}
+                      src={collegeImages[currentSlide].url}
+                      alt={collegeImages[currentSlide].title}
+                      fetchPriority="high"
+                      referrerPolicy="no-referrer"
+                      initial={reducedMotion ? false : { opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      exit={reducedMotion ? undefined : { opacity: 0 }}
+                      transition={{ duration: 0.45 }}
+                      className="w-full h-full object-cover"
+                    />
+                  </AnimatePresence>
+
+                  {/* Carousel Controls */}
+                  <button
+                    type="button"
+                    onClick={handlePrev}
+                    className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 hover:bg-white text-[#14213D] border border-[#E5EAF1] shadow-sm transition-colors z-10 cursor-pointer flex items-center justify-center"
+                    aria-label="Previous Background Image"
+                  >
+                    <ChevronLeft size={18} />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleNext}
+                    className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 hover:bg-white text-[#14213D] border border-[#E5EAF1] shadow-sm transition-colors z-10 cursor-pointer flex items-center justify-center"
+                    aria-label="Next Background Image"
+                  >
+                    <ChevronRight size={18} />
+                  </button>
+                </div>
+
+                {/* Caption & Dots Bar */}
+                <div className="px-4 py-3 bg-[#FFFFFF] border-t border-[#E5EAF1] flex items-center justify-between gap-3">
+                  <p className="text-xs font-medium text-[#475569] truncate">
+                    {collegeImages[currentSlide].title}
+                  </p>
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    {collegeImages.map((img, index) => (
+                      <button
+                        type="button"
+                        key={img.id}
+                        onClick={() => setCurrentSlide(index)}
+                        className="p-1 cursor-pointer flex items-center justify-center"
+                        aria-label={`Switch to slide ${index + 1}`}
+                      >
+                        <span
+                          className={`block h-2 rounded-full transition-all duration-200 ${
+                            currentSlide === index
+                              ? "bg-[#3157D5] w-5"
+                              : "bg-[#CBD5E1] hover:bg-[#68758A] w-2"
+                          }`}
+                        />
+                      </button>
+                    ))}
+                  </div>
+                </div>
               </div>
             </div>
           </div>
         </div>
+      </section>
 
-        {/* ========================================================================= */}
-        {/* 3. WHY CHOOSE SRI VIDYA CHETANA DEGREE COLLEGE?                           */}
-        {/* ========================================================================= */}
-        <div className="py-14 sm:py-20 bg-white border-t border-slate-200/80 w-full">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 sm:space-y-12">
-            <div className="text-center space-y-3 max-w-3xl mx-auto">
-              <span className="inline-block text-[#1E3A8A] text-[11px] font-extrabold tracking-[0.18em] uppercase bg-amber-50 border border-amber-300/80 px-4 py-1.5 rounded-full">
-                WHY US
+      {/* ========================================================================= */}
+      {/* 2. INSTITUTIONAL INTRODUCTION                                             */}
+      {/* ========================================================================= */}
+      <section className="section-padding bg-[#F7F9FC] border-b border-[#E5EAF1]">
+        <div className="container-standard">
+          <div className="academic-card p-6 sm:p-10 lg:p-12 space-y-8">
+            <div className="space-y-3 text-center max-w-3xl mx-auto">
+              <span className="inline-block text-[#3157D5] text-xs font-mono font-medium uppercase tracking-wider bg-[#F7F9FC] border border-[#E5EAF1] px-3.5 py-1 rounded-full">
+                Institutional Overview
               </span>
-              <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#1E3A8A] font-display tracking-tight">
-                Why Choose Sri Vidya Chetana Degree College?
+              <h2 className="fluid-h2 text-[#14213D]">
+                Welcome to Sri Vidya Chetana Degree College
               </h2>
-              <div className="w-16 h-1 bg-[#F59E0B] mx-auto rounded-full" />
+              <p className="text-[#13B8A6] text-sm sm:text-base font-semibold text-center">
+                Empowering Students. Inspiring Excellence. Building Futures.
+              </p>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
-              {whyChooseItems.map((item, index) => {
-                const IconComponent = item.icon;
-                return (
-                  <div
-                    key={index}
-                    className="academic-card p-6 flex flex-col justify-start space-y-3.5 bg-slate-50/70"
-                  >
-                    <div className="w-11 h-11 rounded-xl bg-amber-50 border border-amber-200/80 text-[#1E3A8A] flex items-center justify-center shrink-0">
-                      <IconComponent size={22} className="text-[#1E3A8A]" />
-                    </div>
-                    <h3 className="text-base font-extrabold text-[#1E3A8A] leading-snug font-display">
-                      {item.title}
-                    </h3>
-                    <p className="text-xs sm:text-[13px] text-slate-600 leading-relaxed font-normal text-left">
-                      {item.desc}
-                    </p>
-                  </div>
-                );
-              })}
+            <div className="space-y-5 text-[#475569] text-sm sm:text-base leading-relaxed text-left max-w-4xl mx-auto">
+              <p>
+                Established in 2026, Sri Vidya Chetana Degree College is a premier institution committed to delivering quality higher education with a strong focus on academic excellence, career readiness, and holistic student development. Managed by the Sri Vidya Chetana Educational &amp; Charitable Trust (R.) and affiliated with Bengaluru North University, the college offers undergraduate programmes in B.A., B.Com., B.Sc., BBA, and BCA.
+              </p>
+              <p>
+                At Sri Vidya Chetana Degree College, education goes beyond the classroom. Through our unique Trishul Model, we integrate Academic Excellence, Competitive Examination Preparation, and Industry Skill Development, enabling students to pursue their university degree while preparing for careers in government services, higher education, entrepreneurship, and the corporate sector.
+              </p>
+              <p>
+                With experienced faculty, personalized mentoring, modern teaching methodologies, and a student-centric learning environment, we nurture confident, competent, and socially responsible graduates who are prepared to lead and contribute meaningfully to society.
+              </p>
             </div>
+
+            <div className="py-5 px-6 bg-[#F7F9FC] rounded-[12px] border border-[#E5EAF1] max-w-4xl mx-auto">
+              <h3 className="fluid-h4 text-[#14213D] text-center">
+                “One Degree. Three Advantages. Unlimited Opportunities.”
+              </h3>
+            </div>
+
+            <div className="flex justify-center">
+              <Link to="/about" className="btn-primary">
+                <span>Read More About Us</span>
+                <ArrowRight size={16} />
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ========================================================================= */}
+      {/* 3. WHY CHOOSE US                                                          */}
+      {/* ========================================================================= */}
+      <section className="section-padding bg-[#FFFFFF] border-b border-[#E5EAF1]">
+        <div className="container-site space-y-12">
+          <div className="text-center space-y-3 max-w-3xl mx-auto">
+            <span className="inline-block text-[#3157D5] text-xs font-mono font-medium uppercase tracking-wider bg-[#F7F9FC] border border-[#E5EAF1] px-3.5 py-1 rounded-full">
+              Why Us
+            </span>
+            <h2 className="fluid-h2 text-[#14213D]">
+              Why Choose Sri Vidya Chetana Degree College?
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {whyChooseItems.map((item, index) => {
+              const IconComponent = item.icon;
+              return (
+                <div
+                  key={index}
+                  className="academic-card p-6 flex flex-col justify-start space-y-3.5 bg-[#FFFFFF]"
+                >
+                  <div className="w-11 h-11 rounded-[10px] bg-[#F7F9FC] border border-[#E5EAF1] text-[#3157D5] flex items-center justify-center shrink-0">
+                    <IconComponent size={20} />
+                  </div>
+                  <h3 className="text-base font-bold text-[#14213D] leading-snug font-display">
+                    {item.title}
+                  </h3>
+                  <p className="text-xs sm:text-[13px] text-[#475569] leading-relaxed text-left">
+                    {item.desc}
+                  </p>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -418,19 +394,16 @@ export default function Hero({ branding, admissions, courses }) {
       {/* ========================================================================= */}
       {/* 4. OUR COURSES                                                            */}
       {/* ========================================================================= */}
-      <section className="py-14 sm:py-20 bg-slate-50 border-t border-slate-200/80">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 sm:space-y-12">
+      <section className="section-padding bg-[#F7F9FC] border-b border-[#E5EAF1]">
+        <div className="container-site space-y-12">
           <div className="text-center space-y-3 max-w-3xl mx-auto">
-            <span className="inline-block text-[#1E3A8A] text-[11px] font-extrabold tracking-[0.18em] uppercase bg-amber-50 border border-amber-300/80 px-4 py-1.5 rounded-full">
-              ACADEMIC OFFERINGS
+            <span className="inline-block text-[#3157D5] text-xs font-mono font-medium uppercase tracking-wider bg-[#FFFFFF] border border-[#E5EAF1] px-3.5 py-1 rounded-full">
+              Academic Offerings
             </span>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#1E3A8A] font-display tracking-tight">
-              Our Courses
-            </h2>
-            <p className="text-slate-600 text-sm sm:text-base text-center">
+            <h2 className="fluid-h2 text-[#14213D]">Our Courses</h2>
+            <p className="text-[#475569] text-sm sm:text-base text-center">
               We offer undergraduate programmes designed to prepare students for academic excellence and successful careers.
             </p>
-            <div className="w-16 h-1 bg-[#F59E0B] mx-auto rounded-full" />
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-6">
@@ -443,27 +416,28 @@ export default function Hero({ branding, admissions, courses }) {
                 }`}
               >
                 <div className="space-y-4">
-                  <span
-                    className={`inline-block text-[11px] font-bold px-3 py-1 rounded-full border ${course.badgeClass}`}
-                  >
+                  <span className="inline-block text-[11px] font-mono font-medium px-3 py-1 rounded-full bg-[#F7F9FC] text-[#3157D5] border border-[#E5EAF1]">
                     {course.badge}
                   </span>
-                  <h3 className="text-lg font-extrabold text-[#1E3A8A] group-hover:text-amber-600 transition-colors font-display leading-snug">
+                  <h3 className="text-lg font-bold text-[#14213D] group-hover:text-[#3157D5] transition-colors font-display leading-snug">
                     {course.title}
                   </h3>
-                  <div className="pt-3 border-t border-slate-100 text-slate-700 text-xs sm:text-sm font-medium space-y-1.5">
-                    <p className="text-slate-400 text-[11px] font-bold uppercase tracking-wider text-left">
+                  <div className="pt-3 border-t border-[#E5EAF1] space-y-1.5">
+                    <p className="text-[#68758A] text-[11px] font-mono uppercase tracking-wider text-left">
                       Specializations
                     </p>
-                    <p className="text-slate-700 font-semibold leading-relaxed text-left">
+                    <p className="text-[#202B3C] text-xs sm:text-sm font-medium leading-relaxed text-left">
                       {course.specializations}
                     </p>
                   </div>
                 </div>
 
-                <div className="pt-5 mt-5 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-[#1E3A8A] group-hover:text-amber-600 transition-colors">
+                <div className="pt-5 mt-5 border-t border-[#E5EAF1] flex items-center justify-between text-xs font-semibold text-[#3157D5] group-hover:text-[#2546B8] transition-colors">
                   <span>Explore Programme</span>
-                  <ArrowRight size={15} className="transition-transform duration-200 group-hover:translate-x-1" />
+                  <ArrowRight
+                    size={15}
+                    className="transition-transform duration-200 group-hover:translate-x-1"
+                  />
                 </div>
               </Link>
             ))}
@@ -473,28 +447,25 @@ export default function Hero({ branding, admissions, courses }) {
             <button
               type="button"
               onClick={() => navigate("/courses")}
-              className="bg-[#1E3A8A] hover:bg-[#0B192C] text-white font-bold text-xs sm:text-sm uppercase tracking-wider px-8 py-3.5 rounded-xl shadow-sm transition-colors cursor-pointer inline-flex items-center gap-2"
+              className="btn-primary"
             >
               <span>View All Course Details</span>
-              <ArrowRight size={16} className="text-[#FBBF24]" />
+              <ArrowRight size={16} />
             </button>
           </div>
         </div>
       </section>
 
       {/* ========================================================================= */}
-      {/* 5. RECENT INITIATIVES                                                     */}
+      {/* 5. RECENT INITIATIVES (Midnight Ink Surface)                              */}
       {/* ========================================================================= */}
-      <section className="py-14 sm:py-20 bg-[#0B192C] text-white relative border-t border-amber-400/20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-8">
+      <section className="section-padding bg-[#14213D] text-white">
+        <div className="container-site text-center space-y-10">
           <div className="space-y-3 max-w-2xl mx-auto">
-            <div className="inline-flex items-center gap-2 bg-amber-400/15 text-amber-300 border border-amber-400/30 px-4 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-wider">
-              <Zap size={14} className="text-amber-400" />
-              <span>Future-Ready Education</span>
-            </div>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white font-display tracking-tight">
-              Recent Initiatives
-            </h2>
+            <span className="inline-flex items-center gap-2 bg-white/5 text-[#13B8A6] border border-white/15 px-3.5 py-1 rounded-full text-xs font-mono font-medium uppercase tracking-wider">
+              Future-Ready Education
+            </span>
+            <h2 className="fluid-h2 text-white">Recent Initiatives</h2>
             <p className="text-slate-300 text-sm sm:text-base leading-relaxed text-center">
               Our latest initiatives are designed to provide students with an educational experience that extends far beyond the classroom.
             </p>
@@ -506,10 +477,10 @@ export default function Hero({ branding, admissions, courses }) {
               return (
                 <div
                   key={idx}
-                  className="bg-[#12243D] p-6 sm:p-7 rounded-2xl border border-white/10 hover:border-amber-400/40 transition-colors space-y-3.5"
+                  className="bg-white/5 p-6 sm:p-7 rounded-[16px] border border-white/10 hover:border-[#13B8A6]/50 transition-colors space-y-3.5"
                 >
-                  <div className="w-11 h-11 rounded-xl bg-amber-400/15 border border-amber-400/30 flex items-center justify-center">
-                    <IconComp size={22} className="text-[#FBBF24]" />
+                  <div className="w-11 h-11 rounded-[10px] bg-white/10 border border-white/10 flex items-center justify-center">
+                    <IconComp size={20} className="text-[#13B8A6]" />
                   </div>
                   <h3 className="text-base sm:text-lg font-bold text-white font-display">
                     {item.title}
@@ -525,62 +496,53 @@ export default function Hero({ branding, admissions, courses }) {
       </section>
 
       {/* ========================================================================= */}
-      {/* 6. INTEGRATED DEGREE PROGRAMME (TRISHUL MODEL)                            */}
+      {/* 6. INTEGRATED DEGREE PROGRAMME (TRISHUL LEARNING MODEL)                   */}
       {/* ========================================================================= */}
-      <section className="py-14 sm:py-20 bg-white relative border-t border-slate-200/80">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      <section className="section-padding bg-[#FFFFFF] border-b border-[#E5EAF1]">
+        <div className="container-site space-y-10">
           <div className="text-center space-y-3 max-w-3xl mx-auto">
-            <span className="inline-block text-[#1E3A8A] text-[11px] font-extrabold tracking-[0.18em] uppercase bg-amber-50 border border-amber-300/80 px-4 py-1.5 rounded-full">
-              INTEGRATED DEGREE PROGRAMME
-            </span>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#1E3A8A] tracking-tight font-display">
+            <span className="inline-block text-[#3157D5] text-xs font-mono font-medium uppercase tracking-wider bg-[#F7F9FC] border border-[#E5EAF1] px-3.5 py-1 rounded-full">
               Integrated Degree Programme
-            </h2>
-            <p className="text-amber-700 font-bold text-base sm:text-lg text-center">
+            </span>
+            <h2 className="fluid-h2 text-[#14213D]">Integrated Degree Programme</h2>
+            <p className="text-[#13B8A6] font-semibold text-base sm:text-lg text-center">
               Study Your Degree. Build Your Career. Achieve Your Dream.
             </p>
-            <p className="text-slate-600 text-sm sm:text-base leading-relaxed text-center">
+            <p className="text-[#475569] text-sm sm:text-base leading-relaxed text-center">
               Our Integrated Degree Programme enables students to pursue their university degree while simultaneously preparing for competitive examinations and developing industry-relevant skills.
             </p>
-            <div className="w-16 h-1 bg-[#F59E0B] mx-auto rounded-full" />
           </div>
 
-          {/* Custom Animated SVG Trishul Learning Model */}
-          <div className="pt-4">
-            <TrishulModel />
-          </div>
+          <TrishulModel />
         </div>
       </section>
 
       {/* ========================================================================= */}
-      {/* 7. TESTIMONIALS                                                           */}
+      {/* 7. TESTIMONIALS (Midnight Ink Surface)                                    */}
       {/* ========================================================================= */}
-      <section className="py-14 sm:py-20 bg-[#0B192C] text-white relative border-t border-amber-400/20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 sm:space-y-12 text-center">
+      <section className="section-padding bg-[#14213D] text-white">
+        <div className="container-site space-y-10 sm:space-y-12 text-center">
           <div className="space-y-3 max-w-3xl mx-auto">
-            <span className="inline-block text-amber-300 text-[11px] font-extrabold tracking-[0.18em] uppercase bg-amber-400/10 border border-amber-400/30 px-4 py-1.5 rounded-full">
-              TESTIMONIALS
+            <span className="inline-block text-[#13B8A6] text-xs font-mono font-medium uppercase tracking-wider bg-white/5 border border-white/15 px-3.5 py-1 rounded-full">
+              Testimonials
             </span>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white font-display tracking-tight">
-              What Our Students Say
-            </h2>
-            <div className="w-16 h-1 bg-[#FBBF24] mx-auto rounded-full" />
+            <h2 className="fluid-h2 text-white">What Our Students Say</h2>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-left">
             {homepageTestimonials.map((item, idx) => (
               <div
                 key={idx}
-                className="bg-[#12243D] p-7 rounded-2xl border border-white/10 hover:border-amber-400/40 transition-colors flex flex-col justify-between space-y-5"
+                className="bg-white/5 p-7 rounded-[16px] border border-white/10 hover:border-[#3157D5]/60 transition-colors flex flex-col justify-between space-y-5"
               >
                 <div className="space-y-3.5">
-                  <Quote size={28} className="text-[#FBBF24] opacity-80" />
+                  <Quote size={24} className="text-[#13B8A6]" />
                   <p className="text-slate-200 text-sm leading-relaxed italic text-left">
                     "{item.quote}"
                   </p>
                 </div>
                 <div className="pt-4 border-t border-white/10">
-                  <h3 className="text-[#FBBF24] font-bold text-sm font-display">
+                  <h3 className="text-white font-bold text-sm font-display">
                     — {item.name}
                   </h3>
                   <p className="text-xs text-slate-400 font-medium mt-0.5 text-left">

@@ -37,7 +37,7 @@ export default function RecentNews({ newsAndAnnouncements }) {
   }, [filteredAnnouncements, currentPage]);
 
   return (
-    <div className="bg-slate-50 min-h-screen">
+    <div className="bg-[#F7F9FC] min-h-screen">
       <SEO
         title="Recent News, Circulars & Announcements | Sri Vidya Chetana Degree College"
         description="Official notice board of Sri Vidya Chetana Degree College. Bengaluru North University exam timetables, academic circulars, seminar notifications, and campus events."
@@ -49,30 +49,27 @@ export default function RecentNews({ newsAndAnnouncements }) {
       />
 
       {/* Hero Header */}
-      <section className="bg-[#0B192C] text-white border-b border-amber-400/20 py-14 sm:py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="bg-[#14213D] text-white border-b border-white/10 py-14 sm:py-20">
+        <div className="container-site">
           <div className="max-w-3xl mx-auto text-center space-y-4">
-            <span className="inline-block text-[#FBBF24] text-[11px] font-extrabold tracking-[0.2em] uppercase bg-amber-400/10 border border-amber-400/30 px-4 py-1.5 rounded-full">
-              OFFICIAL NOTICE BOARD
+            <span className="inline-block text-[#13B8A6] text-xs font-mono font-medium uppercase tracking-wider bg-white/5 border border-white/15 px-3.5 py-1 rounded-full">
+              Official Notice Board
             </span>
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight font-display">
-              Recent News &amp; Announcements
-            </h1>
-            <p className="text-slate-200 text-sm sm:text-base leading-relaxed text-center max-w-2xl mx-auto">
+            <h1 className="fluid-h1 text-white">Recent News &amp; Announcements</h1>
+            <p className="text-slate-300 text-sm sm:text-base leading-relaxed text-center max-w-2xl mx-auto">
               Stay informed with official circulars, university exam timetables, academic masterclasses, and college announcements.
             </p>
-            <div className="w-16 h-1 bg-[#FBBF24] mx-auto rounded-full" />
           </div>
         </div>
       </section>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-8">
+      <div className="container-site py-10 sm:py-14 space-y-8">
         {/* Search Bar */}
-        <div className="bg-white p-3.5 sm:p-4 rounded-2xl border border-slate-200 shadow-xs max-w-2xl mx-auto">
+        <div className="bg-[#FFFFFF] p-3.5 sm:p-4 rounded-[16px] border border-[#E5EAF1] shadow-[0_4px_20px_rgba(20,33,61,0.05)] max-w-2xl mx-auto">
           <div className="relative">
             <Search
               size={18}
-              className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none"
+              className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#68758A] pointer-events-none"
             />
             <input
               type="text"
@@ -82,7 +79,7 @@ export default function RecentNews({ newsAndAnnouncements }) {
                 setSearchQuery(e.target.value);
                 setCurrentPage(1);
               }}
-              className="w-full pl-11 pr-10 py-3 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm text-slate-800 focus:outline-none focus:border-[#1E3A8A] focus:bg-white transition-colors"
+              className="form-input pl-10 pr-10"
               aria-label="Search announcements"
             />
             {searchQuery && (
@@ -92,7 +89,7 @@ export default function RecentNews({ newsAndAnnouncements }) {
                   setSearchQuery("");
                   setCurrentPage(1);
                 }}
-                className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-700 cursor-pointer"
+                className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-[#68758A] hover:text-[#14213D] cursor-pointer"
                 aria-label="Clear search"
               >
                 <X size={16} />
@@ -103,32 +100,32 @@ export default function RecentNews({ newsAndAnnouncements }) {
 
         {/* Main Announcements List */}
         <div className="academic-card overflow-hidden">
-          <div className="px-6 py-5 bg-[#0B192C] text-white flex flex-wrap items-center justify-between gap-3 border-b border-amber-400/20">
+          <div className="px-6 py-5 bg-[#14213D] text-white flex flex-wrap items-center justify-between gap-3 border-b border-white/10">
             <div className="flex items-center gap-3">
-              <Megaphone size={20} className="text-[#FBBF24] shrink-0" />
-              <h2 className="text-base sm:text-lg font-extrabold font-display">
+              <Megaphone size={20} className="text-[#13B8A6] shrink-0" />
+              <h2 className="text-base sm:text-lg font-bold font-display">
                 Official College Announcements
               </h2>
             </div>
-            <span className="text-xs bg-amber-400/15 text-[#FBBF24] px-3 py-1 rounded-full font-bold border border-amber-400/30">
+            <span className="text-xs font-mono bg-white/10 text-slate-200 px-3 py-1 rounded-full font-medium border border-white/15">
               {filteredAnnouncements.length}{" "}
               {filteredAnnouncements.length === 1 ? "Notice" : "Total"}
             </span>
           </div>
 
           {paginatedAnnouncements.length > 0 ? (
-            <div className="divide-y divide-slate-100">
+            <div className="divide-y divide-[#E5EAF1]">
               {paginatedAnnouncements.map((ann) => (
                 <div
                   key={ann.id}
-                  className="p-5 sm:p-6 hover:bg-slate-50/80 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                  className="p-5 sm:p-6 hover:bg-[#F7F9FC] transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-4"
                 >
                   <div className="space-y-1.5 flex-1">
-                    <div className="flex items-center gap-2 text-xs font-bold text-amber-700">
-                      <Calendar size={14} className="text-[#F59E0B] shrink-0" />
+                    <div className="flex items-center gap-2 text-xs font-mono font-medium text-[#13B8A6]">
+                      <Calendar size={14} className="shrink-0" />
                       <span>{ann.date}</span>
                     </div>
-                    <p className="text-sm font-semibold text-slate-800 leading-relaxed text-left">
+                    <p className="text-sm font-medium text-[#202B3C] leading-relaxed text-left">
                       {ann.details}
                     </p>
                   </div>
@@ -139,7 +136,7 @@ export default function RecentNews({ newsAndAnnouncements }) {
                         href={ann.link}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center gap-1.5 text-xs font-bold text-white bg-[#1E3A8A] hover:bg-[#0B192C] px-4 py-2.5 rounded-xl transition-colors shrink-0 self-start sm:self-center min-h-[40px]"
+                        className="btn-primary text-xs py-2.5 px-4 shrink-0 self-start sm:self-center"
                       >
                         <span>View Details</span>
                         <ExternalLink size={14} />
@@ -147,14 +144,14 @@ export default function RecentNews({ newsAndAnnouncements }) {
                     ) : (
                       <Link
                         to={ann.link}
-                        className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0B192C] bg-[#FBBF24] hover:bg-amber-300 px-4 py-2.5 rounded-xl transition-colors shrink-0 self-start sm:self-center min-h-[40px]"
+                        className="btn-primary text-xs py-2.5 px-4 shrink-0 self-start sm:self-center"
                       >
                         <span>View Details</span>
                         <ArrowRight size={14} />
                       </Link>
                     )
                   ) : (
-                    <span className="inline-block text-[11px] font-bold text-slate-500 bg-slate-100 border border-slate-200 px-3 py-1.5 rounded-lg shrink-0 self-start sm:self-center">
+                    <span className="inline-block text-[11px] font-mono font-medium text-[#68758A] bg-[#F7F9FC] border border-[#E5EAF1] px-3 py-1.5 rounded-[8px] shrink-0 self-start sm:self-center">
                       Campus Notice
                     </span>
                   )}
@@ -163,7 +160,7 @@ export default function RecentNews({ newsAndAnnouncements }) {
             </div>
           ) : (
             <div className="p-12 text-center space-y-3">
-              <p className="text-sm font-bold text-slate-700">
+              <p className="text-sm font-semibold text-[#14213D]">
                 No announcements found matching your search.
               </p>
               {searchQuery && (
@@ -173,7 +170,7 @@ export default function RecentNews({ newsAndAnnouncements }) {
                     setSearchQuery("");
                     setCurrentPage(1);
                   }}
-                  className="text-xs font-bold text-[#1E3A8A] hover:text-amber-600 underline cursor-pointer"
+                  className="text-xs font-semibold text-[#3157D5] hover:text-[#2546B8] underline cursor-pointer"
                 >
                   Clear search filter
                 </button>
@@ -183,7 +180,7 @@ export default function RecentNews({ newsAndAnnouncements }) {
 
           {/* Pagination Footer */}
           {totalPages > 1 && (
-            <div className="p-4 bg-slate-50 border-t border-slate-200/80 flex items-center justify-between text-xs text-slate-600">
+            <div className="p-4 bg-[#F7F9FC] border-t border-[#E5EAF1] flex items-center justify-between text-xs text-[#475569]">
               <span>
                 Showing Page {currentPage} of {totalPages}
               </span>
@@ -192,7 +189,7 @@ export default function RecentNews({ newsAndAnnouncements }) {
                   type="button"
                   disabled={currentPage === 1}
                   onClick={() => setCurrentPage((prev) => Math.max(prev - 1, 1))}
-                  className="p-2 min-w-[38px] min-h-[38px] flex items-center justify-center rounded-lg border border-slate-200 bg-white hover:bg-slate-100 disabled:opacity-40 cursor-pointer"
+                  className="p-2 min-w-[38px] min-h-[38px] flex items-center justify-center rounded-[8px] border border-[#E5EAF1] bg-[#FFFFFF] hover:bg-[#F1F5F9] disabled:opacity-40 cursor-pointer"
                   aria-label="Previous page"
                 >
                   <ChevronLeft size={16} />
@@ -203,7 +200,7 @@ export default function RecentNews({ newsAndAnnouncements }) {
                   onClick={() =>
                     setCurrentPage((prev) => Math.min(prev + 1, totalPages))
                   }
-                  className="p-2 min-w-[38px] min-h-[38px] flex items-center justify-center rounded-lg border border-slate-200 bg-white hover:bg-slate-100 disabled:opacity-40 cursor-pointer"
+                  className="p-2 min-w-[38px] min-h-[38px] flex items-center justify-center rounded-[8px] border border-[#E5EAF1] bg-[#FFFFFF] hover:bg-[#F1F5F9] disabled:opacity-40 cursor-pointer"
                   aria-label="Next page"
                 >
                   <ChevronRight size={16} />
