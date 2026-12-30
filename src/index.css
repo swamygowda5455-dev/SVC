@@ -181,85 +181,87 @@ h1, h2, h3, h4, .font-display {
 }
 
 /* Shared Component Primitives (DESIGN.md Section 5) */
-.academic-card {
-  background-color: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-card);
-  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
-    box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 0.2s ease;
-  width: 100%;
-}
+@layer components {
+  .academic-card {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+      border-color 0.2s ease;
+    width: 100%;
+  }
 
-.academic-card:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-hover);
-  border-color: var(--color-divider);
-}
+  .academic-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-hover);
+    border-color: var(--color-divider);
+  }
 
-.btn-primary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  background-color: var(--color-primary);
-  color: #FFFFFF;
-  font-family: var(--font-body);
-  font-weight: 600;
-  font-size: 14px;
-  line-height: 1;
-  padding: 13px 22px;
-  min-height: 44px;
-  border-radius: 10px;
-  border: 1px solid transparent;
-  cursor: pointer;
-  transition: background-color 0.18s ease, transform 0.18s ease;
-}
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background-color: var(--color-primary);
+    color: #FFFFFF;
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 1;
+    padding: 13px 22px;
+    min-height: 44px;
+    border-radius: 10px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: background-color 0.18s ease, transform 0.18s ease;
+  }
 
-.btn-primary:hover {
-  background-color: var(--color-primary-dark);
-}
+  .btn-primary:hover {
+    background-color: var(--color-primary-dark);
+  }
 
-.btn-secondary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  background-color: var(--color-surface);
-  color: var(--color-primary);
-  font-family: var(--font-body);
-  font-weight: 600;
-  font-size: 14px;
-  line-height: 1;
-  padding: 13px 22px;
-  min-height: 44px;
-  border-radius: 10px;
-  border: 1px solid var(--color-primary);
-  cursor: pointer;
-  transition: background-color 0.18s ease, color 0.18s ease;
-}
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background-color: var(--color-surface);
+    color: var(--color-primary);
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 1;
+    padding: 13px 22px;
+    min-height: 44px;
+    border-radius: 10px;
+    border: 1px solid var(--color-primary);
+    cursor: pointer;
+    transition: background-color 0.18s ease, color 0.18s ease;
+  }
 
-.btn-secondary:hover {
-  background-color: var(--color-subtle);
-}
+  .btn-secondary:hover {
+    background-color: var(--color-subtle);
+  }
 
-.form-input {
-  width: 100%;
-  background-color: var(--color-surface);
-  color: var(--color-text);
-  border: 1px solid var(--color-border);
-  border-radius: 10px;
-  padding: 11px 14px;
-  font-family: var(--font-body);
-  font-size: 14px;
-  transition: border-color 0.18s ease, box-shadow 0.18s ease;
-}
+  .form-input {
+    width: 100%;
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    padding: 11px 14px;
+    font-family: var(--font-body);
+    font-size: 14px;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
+  }
 
-.form-input:focus {
-  outline: none;
-  border-color: var(--color-primary);
-  box-shadow: 0 0 0 3px rgba(49, 87, 213, 0.14);
+  .form-input:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(49, 87, 213, 0.14);
+  }
 }
 
 /* Touch Target sizing for mobile accessibility (>= 44px) */
